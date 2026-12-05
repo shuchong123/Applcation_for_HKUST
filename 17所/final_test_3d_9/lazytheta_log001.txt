@@ -1,0 +1,1179 @@
+[LOG] 日志文件: E:\17suo\final_test_3d_9\lazytheta_log001.txt
+
+[DEBUG] --- PLY 顶点坐标范围 ---
+X[-7340.2,352.6] Y[-2965.6,4960.4] Z[-185.0,977.6]
+[INFO] 顶点数: 660987
+
+[SAMPLE] XY edge-inset=800.0m  X[-6540.2,-447.4]  Y[-2165.6,4160.4]  Z[-185.0,977.6]
+
+[SAMPLE] surface map built: shape=(257, 265), valid=97.8%
+
+[SAMPLE] 目标：采满 30 组
+[SAMPLE] 约束：start/goal 均在地表上方 100.0~150.0 m
+[SAMPLE] 点对距离过滤：关闭（只限制边缘，不限制点对距离）
+[SAMPLE] 额外过滤：要求 start/goal 映射到 grid 后 grid==0（自由空间）
+[SAMPLE] accepted=1/30  try=1
+         S: xy=(44, 76)  z=285.7  ground=145.6  dz=140.1
+         G: xy=(144, 46)  z=247.2  ground=125.5  dz=121.7
+         grid_check: grid[s]=0 grid[g]=0  s_idx=[53 83  3] g_idx=[153  53   2]  top_goal=1  grid_shape=(208, 137, 7)
+[SAMPLE] accepted=5/30  try=5
+         S: xy=(207, 150)  z=397.3  ground=273.7  dz=123.6
+         G: xy=(183, 33)  z=351.6  ground=216.3  dz=135.3
+         grid_check: grid[s]=0 grid[g]=0  s_idx=[ 84 177   4] g_idx=[60 60  2]  top_goal=1  grid_shape=(145, 238, 7)
+[SAMPLE] accepted=10/30  try=10
+         S: xy=(203, 84)  z=246.4  ground=118.3  dz=128.1
+         G: xy=(107, 155)  z=403.8  ground=294.0  dz=109.8
+         grid_check: grid[s]=0 grid[g]=0  s_idx=[155  60   2] g_idx=[ 60 131   7]  top_goal=5  grid_shape=(217, 192, 11)
+[SAMPLE] accepted=15/30  try=15
+         S: xy=(222, 175)  z=271.0  ground=160.3  dz=110.7
+         G: xy=(137, 175)  z=68.8  ground=-33.8  dz=102.6
+         grid_check: grid[s]=0 grid[g]=0  s_idx=[128  43   9] g_idx=[43 43  2]  top_goal=1  grid_shape=(172, 87, 12)
+[SAMPLE] accepted=20/30  try=20
+         S: xy=(124, 46)  z=412.0  ground=284.7  dz=127.3
+         G: xy=(213, 145)  z=363.8  ground=226.6  dz=137.2
+         grid_check: grid[s]=0 grid[g]=0  s_idx=[67 67  4] g_idx=[156 166   2]  top_goal=1  grid_shape=(224, 234, 7)
+[SAMPLE] accepted=25/30  try=25
+         S: xy=(215, 78)  z=605.1  ground=497.7  dz=107.4
+         G: xy=(83, 98)  z=224.7  ground=113.4  dz=111.3
+         grid_check: grid[s]=0 grid[g]=0  s_idx=[199  67  15] g_idx=[67 87  2]  top_goal=1  grid_shape=(268, 156, 18)
+[SAMPLE] accepted=30/30  try=30
+         S: xy=(169, 91)  z=883.5  ground=764.9  dz=118.6
+         G: xy=(182, 131)  z=888.0  ground=748.8  dz=139.2
+         grid_check: grid[s]=0 grid[g]=0  s_idx=[21 21  2] g_idx=[33 60  2]  top_goal=1  grid_shape=(55, 82, 6)
+[SAMPLE] 完成采样: 30 组 (tries=30)
+
+[TEST] 实际采样到 30 组 start/goal
+
+[TEST] 批量执行 coarse_lazytheta_path ...
+
+================================================================================
+[ROUND 00] START
+Start = (-6018.376437100347, -667.5562665505574, 285.7087275327808)
+Goal  = (-2993.219744317455, -1570.156062451074, 247.2043435328198)
+================================================================================
+[STEP1] 读取并下采样地形 ...
+[DEBUG] simplify_vertex_clustering(voxel_size=5.0) 后 mesh_s 顶点数 = 594282
+
+[STEP2] ROI 裁剪 scale=1.0 ...
+[INFO] ROI点数=232510
+[DEBUG] Grid 建立完成: 尺寸=(208,137,7)
+s_idx = [53 83  3]
+g_idx = [153  53   2]
+top_idx at goal XY = 1
+grid[g_idx] = 0
+[STEP2.4] binary_dilation begin: inflate_layers=2, grid_shape=(208, 137, 7)
+[STEP2.4] binary_dilation done: 0.00s
+[STEP2.5] 开始 Lazy-Theta 搜索 ...
+[SEARCH] enter lazy_theta_star_constrained: grid=(208, 137, 7), start=(53, 83, 3), goal=(153, 53, 2)
+[EXIT] 终止条件触发: 当前 (153, 53, 2), 距离 0.00 < 2.5
+[DEBUG] 最接近终点节点: (153, 53, 2), 偏差=0.00 体素
+[STEP3] 执行路径平滑 ...
+[TIME] search=0.09s  smooth=0.14s  search+smooth=0.24s
+[RESULT 00] ok=True
+[CHECK] end_idx_dist = 0.00 (<2.5 ?)  end_idx=[153  53   2] goal_idx=[153  53   2]  grid_shape=(208, 137, 7)  scale=1.0
+Path length   = 3316.5
+Straight dist = 3157.2
+Stretch       = 1.050
+Search time   = 0.09s
+Smooth time   = 0.14s
+Plan+Smooth   = 0.24s
+[ROUND 00] END
+[Open3D WARNING] Using a shader with lighting but geometry has no normals.
+[Open3D WARNING] Using a shader with lighting but geometry has no normals.
+
+================================================================================
+[ROUND 01] START
+Start = (-3621.4534890040454, -1155.1080902253443, 302.9528565938982)
+Goal  = (-5847.638625579292, 309.2838567584072, 25.659007727259592)
+================================================================================
+[STEP1] 读取并下采样地形 ...
+[DEBUG] simplify_vertex_clustering(voxel_size=5.0) 后 mesh_s 顶点数 = 594282
+
+[STEP2] ROI 裁剪 scale=1.0 ...
+[INFO] ROI点数=222925
+[DEBUG] Grid 建立完成: 尺寸=(165,139,15)
+s_idx = [119  44  11]
+g_idx = [44 93  2]
+top_idx at goal XY = 1
+grid[g_idx] = 0
+[STEP2.4] binary_dilation begin: inflate_layers=2, grid_shape=(165, 139, 15)
+[STEP2.4] binary_dilation done: 0.00s
+[STEP2.5] 开始 Lazy-Theta 搜索 ...
+[SEARCH] enter lazy_theta_star_constrained: grid=(165, 139, 15), start=(119, 44, 11), goal=(44, 93, 2)
+[EXIT] 终止条件触发: 当前 (44, 93, 2), 距离 0.00 < 2.5
+[DEBUG] 最接近终点节点: (44, 93, 2), 偏差=0.00 体素
+[STEP3] 执行路径平滑 ...
+[TIME] search=0.08s  smooth=0.10s  search+smooth=0.18s
+[RESULT 01] ok=True
+[CHECK] end_idx_dist = 0.00 (<2.5 ?)  end_idx=[44 93  2] goal_idx=[44 93  2]  grid_shape=(165, 139, 15)  scale=1.0
+Path length   = 2792.5
+Straight dist = 2679.0
+Stretch       = 1.042
+Search time   = 0.08s
+Smooth time   = 0.10s
+Plan+Smooth   = 0.18s
+[ROUND 01] END
+[Open3D WARNING] Using a shader with lighting but geometry has no normals.
+[Open3D WARNING] Using a shader with lighting but geometry has no normals.
+
+================================================================================
+[ROUND 02] START
+Start = (-3916.487136409189, 1546.4543038924967, 599.3098886321861)
+Goal  = (-713.8691429275787, -367.7648553101285, 325.3493574243038)
+================================================================================
+[STEP1] 读取并下采样地形 ...
+[DEBUG] simplify_vertex_clustering(voxel_size=5.0) 后 mesh_s 顶点数 = 594282
+
+[STEP2] ROI 裁剪 scale=1.0 ...
+[INFO] ROI点数=371582
+[DEBUG] Grid 建立完成: 尺寸=(233,190,15)
+s_idx = [ 62 126  11]
+g_idx = [169  62   2]
+top_idx at goal XY = 1
+grid[g_idx] = 0
+[STEP2.4] binary_dilation begin: inflate_layers=2, grid_shape=(233, 190, 15)
+[STEP2.4] binary_dilation done: 0.01s
+[STEP2.5] 开始 Lazy-Theta 搜索 ...
+[SEARCH] enter lazy_theta_star_constrained: grid=(233, 190, 15), start=(62, 126, 11), goal=(169, 62, 2)
+[EXIT] 终止条件触发: 当前 (169, 62, 2), 距离 0.00 < 2.5
+[DEBUG] 最接近终点节点: (169, 62, 2), 偏差=0.00 体素
+[STEP3] 执行路径平滑 ...
+[TIME] search=0.32s  smooth=0.12s  search+smooth=0.44s
+[RESULT 02] ok=True
+[CHECK] end_idx_dist = 0.00 (<2.5 ?)  end_idx=[169  62   2] goal_idx=[169  62   2]  grid_shape=(233, 190, 15)  scale=1.0
+Path length   = 3800.6
+Straight dist = 3741.1
+Stretch       = 1.016
+Search time   = 0.32s
+Smooth time   = 0.12s
+Plan+Smooth   = 0.44s
+[ROUND 02] END
+[Open3D WARNING] Using a shader with lighting but geometry has no normals.
+[Open3D WARNING] Using a shader with lighting but geometry has no normals.
+
+================================================================================
+[ROUND 03] START
+Start = (-2298.311064478039, -313.8702979682196, 697.2405198004418)
+Goal  = (-609.1154042694134, -277.93584547047703, 465.3513081583575)
+================================================================================
+[STEP1] 读取并下采样地形 ...
+[DEBUG] simplify_vertex_clustering(voxel_size=5.0) 后 mesh_s 顶点数 = 594282
+
+[STEP2] ROI 裁剪 scale=1.0 ...
+[INFO] ROI点数=63792
+[DEBUG] Grid 建立完成: 尺寸=(114,59,13)
+s_idx = [28 28 10]
+g_idx = [84 29  2]
+top_idx at goal XY = 1
+grid[g_idx] = 0
+[STEP2.4] binary_dilation begin: inflate_layers=2, grid_shape=(114, 59, 13)
+[STEP2.4] binary_dilation done: 0.00s
+[STEP2.5] 开始 Lazy-Theta 搜索 ...
+[SEARCH] enter lazy_theta_star_constrained: grid=(114, 59, 13), start=(28, 28, 10), goal=(84, 29, 2)
+[DEBUG] 最接近终点节点: (30, 29, 9), 偏差=54.45 体素
+[INFO] 本轮 ROI 未找到有效路径（search耗时 0.01s）
+
+[STEP2] ROI 裁剪 scale=1.5 ...
+[INFO] ROI点数=112563
+[DEBUG] Grid 建立完成: 尺寸=(142,87,13)
+s_idx = [42 42 10]
+g_idx = [99 43  2]
+top_idx at goal XY = 1
+grid[g_idx] = 0
+[STEP2.4] binary_dilation begin: inflate_layers=2, grid_shape=(142, 87, 13)
+[STEP2.4] binary_dilation done: 0.00s
+[STEP2.5] 开始 Lazy-Theta 搜索 ...
+[SEARCH] enter lazy_theta_star_constrained: grid=(142, 87, 13), start=(42, 42, 10), goal=(99, 43, 2)
+[DEBUG] 最接近终点节点: (44, 43, 9), 偏差=55.44 体素
+[INFO] 本轮 ROI 未找到有效路径（search耗时 0.00s）
+
+[STEP2] ROI 裁剪 scale=2.0 ...
+[INFO] ROI点数=165767
+[DEBUG] Grid 建立完成: 尺寸=(170,115,13)
+s_idx = [56 56 10]
+g_idx = [113  58   2]
+top_idx at goal XY = 1
+grid[g_idx] = 0
+[STEP2.4] binary_dilation begin: inflate_layers=2, grid_shape=(170, 115, 13)
+[STEP2.4] binary_dilation done: 0.00s
+[STEP2.5] 开始 Lazy-Theta 搜索 ...
+[SEARCH] enter lazy_theta_star_constrained: grid=(170, 115, 13), start=(56, 56, 10), goal=(113, 58, 2)
+[DEBUG] 最接近终点节点: (58, 57, 9), 偏差=55.45 体素
+[INFO] 本轮 ROI 未找到有效路径（search耗时 0.00s）
+[WARN] 所有 ROI 均失败，使用全图（此版本仍返回空路径）
+[RESULT 03] ok=False
+[CHECK] no valid path returned (path is None or too short)
+Path length   = 0.0
+Straight dist = 1705.4
+Stretch       = inf
+Search time   = 0.00s
+Smooth time   = 0.00s
+Plan+Smooth   = 0.00s
+[ROUND 03] END
+[Open3D WARNING] Using a shader with lighting but geometry has no normals.
+[Open3D WARNING] Using a shader with lighting but geometry has no normals.
+
+================================================================================
+[ROUND 04] START
+Start = (-1107.1974642967407, 1536.1073638145322, 397.26647202862284)
+Goal  = (-1828.7932457923807, -1973.6424705660863, 351.617251975164)
+================================================================================
+[STEP1] 读取并下采样地形 ...
+[DEBUG] simplify_vertex_clustering(voxel_size=5.0) 后 mesh_s 顶点数 = 594282
+
+[STEP2] ROI 裁剪 scale=1.0 ...
+[INFO] ROI点数=257803
+[DEBUG] Grid 建立完成: 尺寸=(145,238,7)
+s_idx = [ 84 177   4]
+g_idx = [60 60  2]
+top_idx at goal XY = 1
+grid[g_idx] = 0
+[STEP2.4] binary_dilation begin: inflate_layers=2, grid_shape=(145, 238, 7)
+[STEP2.4] binary_dilation done: 0.00s
+[STEP2.5] 开始 Lazy-Theta 搜索 ...
+[SEARCH] enter lazy_theta_star_constrained: grid=(145, 238, 7), start=(84, 177, 4), goal=(60, 60, 2)
+[EXIT] 终止条件触发: 当前 (60, 60, 2), 距离 0.00 < 2.5
+[DEBUG] 最接近终点节点: (60, 60, 2), 偏差=0.00 体素
+[STEP3] 执行路径平滑 ...
+[TIME] search=0.13s  smooth=0.21s  search+smooth=0.33s
+[RESULT 04] ok=True
+[CHECK] end_idx_dist = 0.00 (<2.5 ?)  end_idx=[60 60  2] goal_idx=[60 60  2]  grid_shape=(145, 238, 7)  scale=1.0
+Path length   = 3617.7
+Straight dist = 3583.5
+Stretch       = 1.010
+Search time   = 0.13s
+Smooth time   = 0.21s
+Plan+Smooth   = 0.33s
+[ROUND 04] END
+[Open3D WARNING] Using a shader with lighting but geometry has no normals.
+[Open3D WARNING] Using a shader with lighting but geometry has no normals.
+
+================================================================================
+[ROUND 05] START
+Start = (-4260.025060907383, -1590.879457270576, 864.4460849143635)
+Goal  = (-864.9914531377581, -854.9270232978081, 616.1924982705171)
+================================================================================
+[STEP1] 读取并下采样地形 ...
+[DEBUG] simplify_vertex_clustering(voxel_size=5.0) 后 mesh_s 顶点数 = 594282
+
+[STEP2] ROI 裁剪 scale=1.0 ...
+[INFO] ROI点数=248463
+[DEBUG] Grid 建立完成: 尺寸=(230,142,14)
+s_idx = [58 58 10]
+g_idx = [171  82   2]
+top_idx at goal XY = 1
+grid[g_idx] = 0
+[STEP2.4] binary_dilation begin: inflate_layers=2, grid_shape=(230, 142, 14)
+[STEP2.4] binary_dilation done: 0.00s
+[STEP2.5] 开始 Lazy-Theta 搜索 ...
+[SEARCH] enter lazy_theta_star_constrained: grid=(230, 142, 14), start=(58, 58, 10), goal=(171, 82, 2)
+[EXIT] 终止条件触发: 当前 (171, 82, 2), 距离 0.00 < 2.5
+[DEBUG] 最接近终点节点: (171, 82, 2), 偏差=0.00 体素
+[STEP3] 执行路径平滑 ...
+[TIME] search=0.60s  smooth=0.09s  search+smooth=0.69s
+[RESULT 05] ok=True
+[CHECK] end_idx_dist = 0.00 (<2.5 ?)  end_idx=[171  82   2] goal_idx=[171  82   2]  grid_shape=(230, 142, 14)  scale=1.0
+Path length   = 3517.4
+Straight dist = 3482.7
+Stretch       = 1.010
+Search time   = 0.60s
+Smooth time   = 0.09s
+Plan+Smooth   = 0.69s
+[ROUND 05] END
+[Open3D WARNING] Using a shader with lighting but geometry has no normals.
+[Open3D WARNING] Using a shader with lighting but geometry has no normals.
+
+================================================================================
+[ROUND 06] START
+Start = (-4723.570283485935, 2526.7131325475757, -5.198583323362868)
+Goal  = (-5207.629517069132, 3084.2212339540974, -32.71638847977533)
+================================================================================
+[STEP1] 读取并下采样地形 ...
+[DEBUG] simplify_vertex_clustering(voxel_size=5.0) 后 mesh_s 顶点数 = 594282
+
+[STEP2] ROI 裁剪 scale=1.0 ...
+[INFO] ROI点数=13825
+[DEBUG] Grid 建立完成: 尺寸=(42,45,6)
+s_idx = [28 12  3]
+g_idx = [12 31  2]
+top_idx at goal XY = 1
+grid[g_idx] = 0
+[STEP2.4] binary_dilation begin: inflate_layers=2, grid_shape=(42, 45, 6)
+[STEP2.4] binary_dilation done: 0.00s
+[STEP2.5] 开始 Lazy-Theta 搜索 ...
+[SEARCH] enter lazy_theta_star_constrained: grid=(42, 45, 6), start=(28, 12, 3), goal=(12, 31, 2)
+[EXIT] 终止条件触发: 当前 (12, 31, 2), 距离 0.00 < 2.5
+[DEBUG] 最接近终点节点: (12, 31, 2), 偏差=0.00 体素
+[STEP3] 执行路径平滑 ...
+[TIME] search=0.02s  smooth=0.02s  search+smooth=0.04s
+[RESULT 06] ok=True
+[CHECK] end_idx_dist = 0.00 (<2.5 ?)  end_idx=[12 31  2] goal_idx=[12 31  2]  grid_shape=(42, 45, 6)  scale=1.0
+Path length   = 773.8
+Straight dist = 738.8
+Stretch       = 1.047
+Search time   = 0.02s
+Smooth time   = 0.02s
+Plan+Smooth   = 0.04s
+[ROUND 06] END
+[Open3D WARNING] Using a shader with lighting but geometry has no normals.
+[Open3D WARNING] Using a shader with lighting but geometry has no normals.
+
+================================================================================
+[ROUND 07] START
+Start = (-2380.0587865438765, 3022.1564533065202, 105.07483013618774)
+Goal  = (-1917.5748669945515, 3391.62058172653, 462.91549560782244)
+================================================================================
+[STEP1] 读取并下采样地形 ...
+[DEBUG] simplify_vertex_clustering(voxel_size=5.0) 后 mesh_s 顶点数 = 594282
+
+[STEP2] ROI 裁剪 scale=1.0 ...
+[INFO] ROI点数=9239
+[DEBUG] Grid 建立完成: 尺寸=(37,34,17)
+s_idx = [10 10  2]
+g_idx = [25 22 14]
+top_idx at goal XY = 11
+grid[g_idx] = 0
+[STEP2.4] binary_dilation begin: inflate_layers=2, grid_shape=(37, 34, 17)
+[STEP2.4] binary_dilation done: 0.00s
+[STEP2.5] 开始 Lazy-Theta 搜索 ...
+[SEARCH] enter lazy_theta_star_constrained: grid=(37, 34, 17), start=(10, 10, 2), goal=(25, 22, 14)
+[EXIT] 终止条件触发: 当前 (25, 22, 14), 距离 0.00 < 2.5
+[DEBUG] 最接近终点节点: (25, 22, 14), 偏差=0.00 体素
+[STEP3] 执行路径平滑 ...
+[TIME] search=1.06s  smooth=0.16s  search+smooth=1.22s
+[RESULT 07] ok=True
+[CHECK] end_idx_dist = 0.00 (<2.5 ?)  end_idx=[25 22 14] goal_idx=[25 22 14]  grid_shape=(37, 34, 17)  scale=1.0
+Path length   = 885.3
+Straight dist = 691.7
+Stretch       = 1.280
+Search time   = 1.06s
+Smooth time   = 0.16s
+Plan+Smooth   = 1.22s
+[ROUND 07] END
+[Open3D WARNING] Using a shader with lighting but geometry has no normals.
+[Open3D WARNING] Using a shader with lighting but geometry has no normals.
+
+================================================================================
+[ROUND 08] START
+Start = (-1362.7464083973055, 326.3585225028505, 327.224247445145)
+Goal  = (-5648.63203898887, 2252.607156891606, 694.9219288462675)
+================================================================================
+[STEP1] 读取并下采样地形 ...
+[DEBUG] simplify_vertex_clustering(voxel_size=5.0) 后 mesh_s 顶点数 = 594282
+
+[STEP2] ROI 裁剪 scale=1.0 ...
+[INFO] ROI点数=514004
+[DEBUG] Grid 建立完成: 尺寸=(301,222,18)
+s_idx = [221  78   2]
+g_idx = [ 78 143  14]
+top_idx at goal XY = 9
+grid[g_idx] = 0
+[STEP2.4] binary_dilation begin: inflate_layers=2, grid_shape=(301, 222, 18)
+[STEP2.4] binary_dilation done: 0.04s
+[STEP2.5] 开始 Lazy-Theta 搜索 ...
+[SEARCH] enter lazy_theta_star_constrained: grid=(301, 222, 18), start=(221, 78, 2), goal=(78, 143, 14)
+[EXIT] 终止条件触发: 当前 (78, 143, 14), 距离 0.00 < 2.5
+[DEBUG] 最接近终点节点: (78, 143, 14), 偏差=0.00 体素
+[STEP3] 执行路径平滑 ...
+[TIME] search=4.54s  smooth=0.48s  search+smooth=5.02s
+[RESULT 08] ok=True
+[CHECK] end_idx_dist = 0.00 (<2.5 ?)  end_idx=[ 78 143  14] goal_idx=[ 78 143  14]  grid_shape=(301, 222, 18)  scale=1.0
+Path length   = 4809.9
+Straight dist = 4713.2
+Stretch       = 1.021
+Search time   = 4.54s
+Smooth time   = 0.48s
+Plan+Smooth   = 5.02s
+[ROUND 08] END
+[Open3D WARNING] Using a shader with lighting but geometry has no normals.
+[Open3D WARNING] Using a shader with lighting but geometry has no normals.
+
+================================================================================
+[ROUND 09] START
+Start = (-1232.5381902637528, -423.60275735015625, 246.37848795070465)
+Goal  = (-4105.192307524594, 1711.6309476676083, 403.81496369759054)
+================================================================================
+[STEP1] 读取并下采样地形 ...
+[DEBUG] simplify_vertex_clustering(voxel_size=5.0) 后 mesh_s 顶点数 = 594282
+
+[STEP2] ROI 裁剪 scale=1.0 ...
+[INFO] ROI点数=382185
+[DEBUG] Grid 建立完成: 尺寸=(217,192,11)
+s_idx = [155  60   2]
+g_idx = [ 60 131   7]
+top_idx at goal XY = 5
+grid[g_idx] = 0
+[STEP2.4] binary_dilation begin: inflate_layers=2, grid_shape=(217, 192, 11)
+[STEP2.4] binary_dilation done: 0.02s
+[STEP2.5] 开始 Lazy-Theta 搜索 ...
+[SEARCH] enter lazy_theta_star_constrained: grid=(217, 192, 11), start=(155, 60, 2), goal=(60, 131, 7)
+[SEARCH] t=5.0s  expanded=527  open=806  best_f=147.29  current=(92, 114, 9)
+[EXIT] 终止条件触发: 当前 (60, 131, 7), 距离 0.00 < 2.5
+[DEBUG] 最接近终点节点: (60, 131, 7), 偏差=0.00 体素
+[STEP3] 执行路径平滑 ...
+[TIME] search=5.10s  smooth=0.12s  search+smooth=5.21s
+[RESULT 09] ok=True
+[CHECK] end_idx_dist = 0.00 (<2.5 ?)  end_idx=[ 60 131   7] goal_idx=[ 60 131   7]  grid_shape=(217, 192, 11)  scale=1.0
+Path length   = 3691.6
+Straight dist = 3582.8
+Stretch       = 1.030
+Search time   = 5.10s
+Smooth time   = 0.12s
+Plan+Smooth   = 5.21s
+[ROUND 09] END
+[Open3D WARNING] Using a shader with lighting but geometry has no normals.
+[Open3D WARNING] Using a shader with lighting but geometry has no normals.
+
+================================================================================
+[ROUND 10] START
+Start = (-5441.763165800136, 2558.9989709483016, -4.731831400872068)
+Goal  = (-3085.7338985286806, 3661.1032767761417, 33.714053009595474)
+================================================================================
+[STEP1] 读取并下采样地形 ...
+[DEBUG] simplify_vertex_clustering(voxel_size=5.0) 后 mesh_s 顶点数 = 594282
+
+[STEP2] ROI 裁剪 scale=1.0 ...
+[INFO] ROI点数=185191
+[DEBUG] Grid 建立完成: 尺寸=(167,125,7)
+s_idx = [43 43  2]
+g_idx = [122  80   3]
+top_idx at goal XY = 2
+grid[g_idx] = 0
+[STEP2.4] binary_dilation begin: inflate_layers=2, grid_shape=(167, 125, 7)
+[STEP2.4] binary_dilation done: 0.00s
+[STEP2.5] 开始 Lazy-Theta 搜索 ...
+[SEARCH] enter lazy_theta_star_constrained: grid=(167, 125, 7), start=(43, 43, 2), goal=(122, 80, 3)
+[SEARCH] t=5.0s  expanded=1822  open=783  best_f=130.04  current=(59, 58, 6)
+[SEARCH] t=10.0s  expanded=3260  open=897  best_f=135.46  current=(133, 61, 4)
+[SEARCH] t=15.0s  expanded=4685  open=428  best_f=141.10  current=(103, 35, 6)
+[SEARCH] t=20.0s  expanded=6240  open=176  best_f=154.13  current=(70, 25, 5)
+[DEBUG] 最接近终点节点: (117, 64, 6), 偏差=17.03 体素
+[STEP3] 执行路径平滑 ...
+[TIME] search=22.04s  smooth=0.11s  search+smooth=22.15s
+[RESULT 10] ok=False
+[CHECK] end_idx_dist = 17.03 (<2.5 ?)  end_idx=[117  64   6] goal_idx=[122  80   3]  grid_shape=(167, 125, 7)  scale=1.0
+Path length   = 2366.8
+Straight dist = 2601.3
+Stretch       = 0.910
+Search time   = 22.04s
+Smooth time   = 0.11s
+Plan+Smooth   = 22.15s
+[ROUND 10] END
+[Open3D WARNING] Using a shader with lighting but geometry has no normals.
+[Open3D WARNING] Using a shader with lighting but geometry has no normals.
+
+================================================================================
+[ROUND 11] START
+Start = (-1355.844555960637, -1096.6031008035798, 361.94945342752646)
+Goal  = (-2740.1812857993477, 1673.5125846365472, 916.6849205785062)
+================================================================================
+[STEP1] 读取并下采样地形 ...
+[DEBUG] simplify_vertex_clustering(voxel_size=5.0) 后 mesh_s 顶点数 = 594282
+
+[STEP2] ROI 裁剪 scale=1.0 ...
+[INFO] ROI点数=284167
+[DEBUG] Grid 建立完成: 尺寸=(151,197,24)
+s_idx = [98 52  2]
+g_idx = [ 52 144  20]
+top_idx at goal XY = 18
+grid[g_idx] = 0
+[STEP2.4] binary_dilation begin: inflate_layers=2, grid_shape=(151, 197, 24)
+[STEP2.4] binary_dilation done: 0.01s
+[STEP2.5] 开始 Lazy-Theta 搜索 ...
+[SEARCH] enter lazy_theta_star_constrained: grid=(151, 197, 24), start=(98, 52, 2), goal=(52, 144, 20)
+[EXIT] 终止条件触发: 当前 (52, 144, 20), 距离 0.00 < 2.5
+[DEBUG] 最接近终点节点: (52, 144, 20), 偏差=0.00 体素
+[STEP3] 执行路径平滑 ...
+[TIME] search=0.14s  smooth=0.13s  search+smooth=0.27s
+[RESULT 11] ok=True
+[CHECK] end_idx_dist = 0.00 (<2.5 ?)  end_idx=[ 52 144  20] goal_idx=[ 52 144  20]  grid_shape=(151, 197, 24)  scale=1.0
+Path length   = 3215.8
+Straight dist = 3146.1
+Stretch       = 1.022
+Search time   = 0.14s
+Smooth time   = 0.13s
+Plan+Smooth   = 0.27s
+[ROUND 11] END
+[Open3D WARNING] Using a shader with lighting but geometry has no normals.
+[Open3D WARNING] Using a shader with lighting but geometry has no normals.
+
+================================================================================
+[ROUND 12] START
+Start = (-1744.9824061390636, 2831.376411610071, 125.78618699327971)
+Goal  = (-4290.2303145559235, -1628.5691570839501, 836.3103512412445)
+================================================================================
+[STEP1] 读取并下采样地形 ...
+[DEBUG] simplify_vertex_clustering(voxel_size=5.0) 后 mesh_s 顶点数 = 594282
+
+[STEP2] ROI 裁剪 scale=1.0 ...
+[INFO] ROI点数=570161
+[DEBUG] Grid 建立完成: 尺寸=(258,321,29)
+s_idx = [170 234   2]
+g_idx = [86 86 26]
+top_idx at goal XY = 23
+grid[g_idx] = 0
+[STEP2.4] binary_dilation begin: inflate_layers=2, grid_shape=(258, 321, 29)
+[STEP2.4] binary_dilation done: 0.02s
+[STEP2.5] 开始 Lazy-Theta 搜索 ...
+[SEARCH] enter lazy_theta_star_constrained: grid=(258, 321, 29), start=(170, 234, 2), goal=(86, 86, 26)
+[EXIT] 终止条件触发: 当前 (86, 86, 26), 距离 0.00 < 2.5
+[DEBUG] 最接近终点节点: (86, 86, 26), 偏差=0.00 体素
+[STEP3] 执行路径平滑 ...
+[TIME] search=1.55s  smooth=0.10s  search+smooth=1.65s
+[RESULT 12] ok=True
+[CHECK] end_idx_dist = 0.00 (<2.5 ?)  end_idx=[86 86 26] goal_idx=[86 86 26]  grid_shape=(258, 321, 29)  scale=1.0
+Path length   = 5369.2
+Straight dist = 5184.0
+Stretch       = 1.036
+Search time   = 1.55s
+Smooth time   = 0.10s
+Plan+Smooth   = 1.65s
+[ROUND 12] END
+[Open3D WARNING] Using a shader with lighting but geometry has no normals.
+[Open3D WARNING] Using a shader with lighting but geometry has no normals.
+
+================================================================================
+[ROUND 13] START
+Start = (-5237.170085117987, 3266.1245858710263, -55.41225101408473)
+Goal  = (-4732.132639732054, 952.1202684464306, 894.8903789579143)
+================================================================================
+[STEP1] 读取并下采样地形 ...
+[DEBUG] simplify_vertex_clustering(voxel_size=5.0) 后 mesh_s 顶点数 = 594282
+
+[STEP2] ROI 裁剪 scale=1.0 ...
+[INFO] ROI点数=138867
+[DEBUG] Grid 建立完成: 尺寸=(97,158,37)
+s_idx = [ 39 117   2]
+g_idx = [56 39 34]
+top_idx at goal XY = 30
+grid[g_idx] = 0
+[STEP2.4] binary_dilation begin: inflate_layers=2, grid_shape=(97, 158, 37)
+[STEP2.4] binary_dilation done: 0.01s
+[STEP2.5] 开始 Lazy-Theta 搜索 ...
+[SEARCH] enter lazy_theta_star_constrained: grid=(97, 158, 37), start=(39, 117, 2), goal=(56, 39, 34)
+[EXIT] 终止条件触发: 当前 (56, 39, 34), 距离 0.00 < 2.5
+[DEBUG] 最接近终点节点: (56, 39, 34), 偏差=0.00 体素
+[STEP3] 执行路径平滑 ...
+[TIME] search=0.72s  smooth=0.07s  search+smooth=0.79s
+[RESULT 13] ok=True
+[CHECK] end_idx_dist = 0.00 (<2.5 ?)  end_idx=[56 39 34] goal_idx=[56 39 34]  grid_shape=(97, 158, 37)  scale=1.0
+Path length   = 2667.3
+Straight dist = 2552.0
+Stretch       = 1.045
+Search time   = 0.72s
+Smooth time   = 0.07s
+Plan+Smooth   = 0.79s
+[ROUND 13] END
+[Open3D WARNING] Using a shader with lighting but geometry has no normals.
+[Open3D WARNING] Using a shader with lighting but geometry has no normals.
+
+================================================================================
+[ROUND 14] START
+Start = (-659.2522166172394, 2314.08553137979, 270.9555706883243)
+Goal  = (-3219.746347072525, 2300.258704928209, 68.77652613608711)
+================================================================================
+[STEP1] 读取并下采样地形 ...
+[DEBUG] simplify_vertex_clustering(voxel_size=5.0) 后 mesh_s 顶点数 = 594282
+
+[STEP2] ROI 裁剪 scale=1.0 ...
+[INFO] ROI点数=131387
+[DEBUG] Grid 建立完成: 尺寸=(172,87,12)
+s_idx = [128  43   9]
+g_idx = [43 43  2]
+top_idx at goal XY = 1
+grid[g_idx] = 0
+[STEP2.4] binary_dilation begin: inflate_layers=2, grid_shape=(172, 87, 12)
+[STEP2.4] binary_dilation done: 0.00s
+[STEP2.5] 开始 Lazy-Theta 搜索 ...
+[SEARCH] enter lazy_theta_star_constrained: grid=(172, 87, 12), start=(128, 43, 9), goal=(43, 43, 2)
+[EXIT] 终止条件触发: 当前 (43, 43, 2), 距离 0.00 < 2.5
+[DEBUG] 最接近终点节点: (43, 43, 2), 偏差=0.00 体素
+[STEP3] 执行路径平滑 ...
+[TIME] search=0.08s  smooth=0.12s  search+smooth=0.19s
+[RESULT 14] ok=True
+[CHECK] end_idx_dist = 0.00 (<2.5 ?)  end_idx=[43 43  2] goal_idx=[43 43  2]  grid_shape=(172, 87, 12)  scale=1.0
+Path length   = 2717.8
+Straight dist = 2568.5
+Stretch       = 1.058
+Search time   = 0.08s
+Smooth time   = 0.12s
+Plan+Smooth   = 0.19s
+[ROUND 14] END
+[Open3D WARNING] Using a shader with lighting but geometry has no normals.
+[Open3D WARNING] Using a shader with lighting but geometry has no normals.
+
+================================================================================
+[ROUND 15] START
+Start = (-2397.8177364029843, 164.12612592109463, 861.3999923663041)
+Goal  = (-2460.8836794398467, 2067.263805320881, 689.6314926825428)
+================================================================================
+[STEP1] 读取并下采样地形 ...
+[DEBUG] simplify_vertex_clustering(voxel_size=5.0) 后 mesh_s 顶点数 = 594282
+
+[STEP2] ROI 裁剪 scale=1.0 ...
+[INFO] ROI点数=93730
+[DEBUG] Grid 建立完成: 尺寸=(67,128,11)
+s_idx = [34 32  8]
+g_idx = [32 95  2]
+top_idx at goal XY = 1
+grid[g_idx] = 0
+[STEP2.4] binary_dilation begin: inflate_layers=2, grid_shape=(67, 128, 11)
+[STEP2.4] binary_dilation done: 0.00s
+[STEP2.5] 开始 Lazy-Theta 搜索 ...
+[SEARCH] enter lazy_theta_star_constrained: grid=(67, 128, 11), start=(34, 32, 8), goal=(32, 95, 2)
+[EXIT] 终止条件触发: 当前 (32, 95, 2), 距离 0.00 < 2.5
+[DEBUG] 最接近终点节点: (32, 95, 2), 偏差=0.00 体素
+[STEP3] 执行路径平滑 ...
+[TIME] search=0.23s  smooth=0.10s  search+smooth=0.33s
+[RESULT 15] ok=True
+[CHECK] end_idx_dist = 0.00 (<2.5 ?)  end_idx=[32 95  2] goal_idx=[32 95  2]  grid_shape=(67, 128, 11)  scale=1.0
+Path length   = 2183.5
+Straight dist = 1911.9
+Stretch       = 1.142
+Search time   = 0.23s
+Smooth time   = 0.10s
+Plan+Smooth   = 0.33s
+[ROUND 15] END
+[Open3D WARNING] Using a shader with lighting but geometry has no normals.
+[Open3D WARNING] Using a shader with lighting but geometry has no normals.
+
+================================================================================
+[ROUND 16] START
+Start = (-3160.312539526593, -912.1229044550385, 205.69825049718025)
+Goal  = (-5776.12460069418, 875.5762954730253, 51.722524598803076)
+================================================================================
+[STEP1] 读取并下采样地形 ...
+[DEBUG] simplify_vertex_clustering(voxel_size=5.0) 后 mesh_s 顶点数 = 594282
+
+[STEP2] ROI 裁剪 scale=1.0 ...
+[INFO] ROI点数=313193
+[DEBUG] Grid 建立完成: 尺寸=(194,167,11)
+s_idx = [140  53   7]
+g_idx = [ 53 112   2]
+top_idx at goal XY = 1
+grid[g_idx] = 0
+[STEP2.4] binary_dilation begin: inflate_layers=2, grid_shape=(194, 167, 11)
+[STEP2.4] binary_dilation done: 0.00s
+[STEP2.5] 开始 Lazy-Theta 搜索 ...
+[SEARCH] enter lazy_theta_star_constrained: grid=(194, 167, 11), start=(140, 53, 7), goal=(53, 112, 2)
+[EXIT] 终止条件触发: 当前 (53, 112, 2), 距离 0.00 < 2.5
+[DEBUG] 最接近终点节点: (53, 112, 2), 偏差=0.00 体素
+[STEP3] 执行路径平滑 ...
+[TIME] search=0.09s  smooth=0.14s  search+smooth=0.23s
+[RESULT 16] ok=True
+[CHECK] end_idx_dist = 0.00 (<2.5 ?)  end_idx=[ 53 112   2] goal_idx=[ 53 112   2]  grid_shape=(194, 167, 11)  scale=1.0
+Path length   = 3408.0
+Straight dist = 3172.1
+Stretch       = 1.074
+Search time   = 0.09s
+Smooth time   = 0.14s
+Plan+Smooth   = 0.23s
+[ROUND 16] END
+[Open3D WARNING] Using a shader with lighting but geometry has no normals.
+[Open3D WARNING] Using a shader with lighting but geometry has no normals.
+
+================================================================================
+[ROUND 17] START
+Start = (-1823.7495802217045, 324.69770719966255, 358.4600319139086)
+Goal  = (-3324.7421426502146, -867.3175273936222, 68.09916156010905)
+================================================================================
+[STEP1] 读取并下采样地形 ...
+[DEBUG] simplify_vertex_clustering(voxel_size=5.0) 后 mesh_s 顶点数 = 594282
+
+[STEP2] ROI 裁剪 scale=1.0 ...
+[INFO] ROI点数=123567
+[DEBUG] Grid 建立完成: 尺寸=(115,105,15)
+s_idx = [82 72 12]
+g_idx = [32 32  2]
+top_idx at goal XY = 1
+grid[g_idx] = 0
+[STEP2.4] binary_dilation begin: inflate_layers=2, grid_shape=(115, 105, 15)
+[STEP2.4] binary_dilation done: 0.00s
+[STEP2.5] 开始 Lazy-Theta 搜索 ...
+[SEARCH] enter lazy_theta_star_constrained: grid=(115, 105, 15), start=(82, 72, 12), goal=(32, 32, 2)
+[DEBUG] 最接近终点节点: (75, 22, 14), 偏差=45.75 体素
+[STEP3] 执行路径平滑 ...
+[TIME] search=1.09s  smooth=0.08s  search+smooth=1.16s
+[RESULT 17] ok=False
+[CHECK] end_idx_dist = 45.75 (<2.5 ?)  end_idx=[75 22 14] goal_idx=[32 32  2]  grid_shape=(115, 105, 15)  scale=1.0
+Path length   = 1548.9
+Straight dist = 1938.6
+Stretch       = 0.799
+Search time   = 1.09s
+Smooth time   = 0.08s
+Plan+Smooth   = 1.16s
+[ROUND 17] END
+[Open3D WARNING] Using a shader with lighting but geometry has no normals.
+[Open3D WARNING] Using a shader with lighting but geometry has no normals.
+
+================================================================================
+[ROUND 18] START
+Start = (-4171.963314237484, 241.2479879823909, 771.2805292814336)
+Goal  = (-4145.927452239186, 41.211087117613715, 586.0165873538504)
+================================================================================
+[STEP1] 读取并下采样地形 ...
+[DEBUG] simplify_vertex_clustering(voxel_size=5.0) 后 mesh_s 顶点数 = 594282
+
+[STEP2] ROI 裁剪 scale=1.0 ...
+[INFO] ROI点数=3794
+[DEBUG] Grid 建立完成: 尺寸=(16,22,12)
+s_idx = [ 7 13  8]
+g_idx = [8 7 2]
+top_idx at goal XY = 1
+grid[g_idx] = 0
+[STEP2.4] binary_dilation begin: inflate_layers=2, grid_shape=(16, 22, 12)
+[STEP2.4] binary_dilation done: 0.00s
+[STEP2.5] 开始 Lazy-Theta 搜索 ...
+[SEARCH] enter lazy_theta_star_constrained: grid=(16, 22, 12), start=(7, 13, 8), goal=(8, 7, 2)
+[EXIT] 终止条件触发: 当前 (8, 7, 2), 距离 0.00 < 2.5
+[DEBUG] 最接近终点节点: (8, 7, 2), 偏差=0.00 体素
+[STEP3] 执行路径平滑 ...
+[TIME] search=0.36s  smooth=0.02s  search+smooth=0.38s
+[RESULT 18] ok=True
+[CHECK] end_idx_dist = 0.00 (<2.5 ?)  end_idx=[8 7 2] goal_idx=[8 7 2]  grid_shape=(16, 22, 12)  scale=1.0
+Path length   = 256.4
+Straight dist = 273.9
+Stretch       = 0.936
+Search time   = 0.36s
+Smooth time   = 0.02s
+Plan+Smooth   = 0.38s
+[ROUND 18] END
+[Open3D WARNING] Using a shader with lighting but geometry has no normals.
+[Open3D WARNING] Using a shader with lighting but geometry has no normals.
+
+================================================================================
+[ROUND 19] START
+Start = (-3611.0087609255256, -1575.4479400126106, 412.02636575861385)
+Goal  = (-926.1412489863687, 1395.412473567746, 363.8045038978008)
+================================================================================
+[STEP1] 读取并下采样地形 ...
+[DEBUG] simplify_vertex_clustering(voxel_size=5.0) 后 mesh_s 顶点数 = 594282
+
+[STEP2] ROI 裁剪 scale=1.0 ...
+[INFO] ROI点数=394130
+[DEBUG] Grid 建立完成: 尺寸=(224,234,7)
+s_idx = [67 67  4]
+g_idx = [156 166   2]
+top_idx at goal XY = 1
+grid[g_idx] = 0
+[STEP2.4] binary_dilation begin: inflate_layers=2, grid_shape=(224, 234, 7)
+[STEP2.4] binary_dilation done: 0.00s
+[STEP2.5] 开始 Lazy-Theta 搜索 ...
+[SEARCH] enter lazy_theta_star_constrained: grid=(224, 234, 7), start=(67, 67, 4), goal=(156, 166, 2)
+[SEARCH] t=5.0s  expanded=1802  open=300  best_f=210.99  current=(79, 69, 5)
+[EXIT] 终止条件触发: 当前 (156, 166, 2), 距离 0.00 < 2.5
+[DEBUG] 最接近终点节点: (156, 166, 2), 偏差=0.00 体素
+[STEP3] 执行路径平滑 ...
+[TIME] search=7.92s  smooth=0.19s  search+smooth=8.12s
+[RESULT 19] ok=True
+[CHECK] end_idx_dist = 0.00 (<2.5 ?)  end_idx=[156 166   2] goal_idx=[156 166   2]  grid_shape=(224, 234, 7)  scale=1.0
+Path length   = 4905.5
+Straight dist = 4004.6
+Stretch       = 1.225
+Search time   = 7.92s
+Smooth time   = 0.19s
+Plan+Smooth   = 8.12s
+[ROUND 19] END
+[Open3D WARNING] Using a shader with lighting but geometry has no normals.
+[Open3D WARNING] Using a shader with lighting but geometry has no normals.
+
+================================================================================
+[ROUND 20] START
+Start = (-769.4756973640942, 3161.5783194498163, 502.81631449507717)
+Goal  = (-1585.7711321847055, 3022.556832541165, 156.10936007989852)
+================================================================================
+[STEP1] 读取并下采样地形 ...
+[DEBUG] simplify_vertex_clustering(voxel_size=5.0) 后 mesh_s 顶点数 = 594282
+
+[STEP2] ROI 裁剪 scale=1.0 ...
+[INFO] ROI点数=14716
+[DEBUG] Grid 建立完成: 尺寸=(56,34,17)
+s_idx = [41 18 14]
+g_idx = [14 14  2]
+top_idx at goal XY = 1
+grid[g_idx] = 0
+[STEP2.4] binary_dilation begin: inflate_layers=2, grid_shape=(56, 34, 17)
+[STEP2.4] binary_dilation done: 0.00s
+[STEP2.5] 开始 Lazy-Theta 搜索 ...
+[SEARCH] enter lazy_theta_star_constrained: grid=(56, 34, 17), start=(41, 18, 14), goal=(14, 14, 2)
+[EXIT] 终止条件触发: 当前 (14, 14, 2), 距离 0.00 < 2.5
+[DEBUG] 最接近终点节点: (14, 14, 2), 偏差=0.00 体素
+[STEP3] 执行路径平滑 ...
+[TIME] search=0.08s  smooth=0.04s  search+smooth=0.12s
+[RESULT 20] ok=True
+[CHECK] end_idx_dist = 0.00 (<2.5 ?)  end_idx=[14 14  2] goal_idx=[14 14  2]  grid_shape=(56, 34, 17)  scale=1.0
+Path length   = 908.5
+Straight dist = 897.7
+Stretch       = 1.012
+Search time   = 0.08s
+Smooth time   = 0.04s
+Plan+Smooth   = 0.12s
+[ROUND 20] END
+[Open3D WARNING] Using a shader with lighting but geometry has no normals.
+[Open3D WARNING] Using a shader with lighting but geometry has no normals.
+
+================================================================================
+[ROUND 21] START
+Start = (-3603.712766315342, 2.4024188575735934, 138.9389653253536)
+Goal  = (-3057.867177927636, -154.67640977565793, 1082.7647975034763)
+================================================================================
+[STEP1] 读取并下采样地形 ...
+[DEBUG] simplify_vertex_clustering(voxel_size=5.0) 后 mesh_s 顶点数 = 594282
+
+[STEP2] ROI 裁剪 scale=1.0 ...
+[INFO] ROI点数=11466
+[DEBUG] Grid 建立完成: 尺寸=(39,26,37)
+s_idx = [ 9 15  2]
+g_idx = [28  9 33]
+top_idx at goal XY = 30
+grid[g_idx] = 0
+[STEP2.4] binary_dilation begin: inflate_layers=2, grid_shape=(39, 26, 37)
+[STEP2.4] binary_dilation done: 0.00s
+[STEP2.5] 开始 Lazy-Theta 搜索 ...
+[SEARCH] enter lazy_theta_star_constrained: grid=(39, 26, 37), start=(9, 15, 2), goal=(28, 9, 33)
+[DEBUG] 最接近终点节点: (9, 13, 3), 偏差=35.74 体素
+[INFO] 本轮 ROI 未找到有效路径（search耗时 0.00s）
+
+[STEP2] ROI 裁剪 scale=1.5 ...
+[INFO] ROI点数=21325
+[DEBUG] Grid 建立完成: 尺寸=(48,35,37)
+s_idx = [14 19  2]
+g_idx = [32 14 33]
+top_idx at goal XY = 30
+grid[g_idx] = 0
+[STEP2.4] binary_dilation begin: inflate_layers=2, grid_shape=(48, 35, 37)
+[STEP2.4] binary_dilation done: 0.00s
+[STEP2.5] 开始 Lazy-Theta 搜索 ...
+[SEARCH] enter lazy_theta_star_constrained: grid=(48, 35, 37), start=(14, 19, 2), goal=(32, 14, 33)
+[DEBUG] 最接近终点节点: (14, 17, 3), 偏差=35.11 体素
+[INFO] 本轮 ROI 未找到有效路径（search耗时 0.00s）
+
+[STEP2] ROI 裁剪 scale=2.0 ...
+[INFO] ROI点数=31996
+[DEBUG] Grid 建立完成: 尺寸=(58,45,37)
+s_idx = [19 24  2]
+g_idx = [37 19 33]
+top_idx at goal XY = 30
+grid[g_idx] = 0
+[STEP2.4] binary_dilation begin: inflate_layers=2, grid_shape=(58, 45, 37)
+[STEP2.4] binary_dilation done: 0.00s
+[STEP2.5] 开始 Lazy-Theta 搜索 ...
+[SEARCH] enter lazy_theta_star_constrained: grid=(58, 45, 37), start=(19, 24, 2), goal=(37, 19, 33)
+[DEBUG] 最接近终点节点: (20, 23, 2), 偏差=35.58 体素
+[INFO] 本轮 ROI 未找到有效路径（search耗时 0.00s）
+[WARN] 所有 ROI 均失败，使用全图（此版本仍返回空路径）
+[RESULT 21] ok=False
+[CHECK] no valid path returned (path is None or too short)
+Path length   = 0.0
+Straight dist = 1101.6
+Stretch       = inf
+Search time   = 0.00s
+Smooth time   = 0.00s
+Plan+Smooth   = 0.00s
+[ROUND 21] END
+[Open3D WARNING] Using a shader with lighting but geometry has no normals.
+[Open3D WARNING] Using a shader with lighting but geometry has no normals.
+
+================================================================================
+[ROUND 22] START
+Start = (-2991.6691604294047, -1505.1863500305537, 321.6818872166261)
+Goal  = (-4164.910016341017, 2304.6449240216652, -37.58458400576977)
+================================================================================
+[STEP1] 读取并下采样地形 ...
+[DEBUG] simplify_vertex_clustering(voxel_size=5.0) 后 mesh_s 顶点数 = 594282
+
+[STEP2] ROI 裁剪 scale=1.0 ...
+[INFO] ROI点数=395347
+[DEBUG] Grid 建立完成: 尺寸=(173,261,17)
+s_idx = [106  66  14]
+g_idx = [ 66 193   2]
+top_idx at goal XY = 1
+grid[g_idx] = 0
+[STEP2.4] binary_dilation begin: inflate_layers=2, grid_shape=(173, 261, 17)
+[STEP2.4] binary_dilation done: 0.01s
+[STEP2.5] 开始 Lazy-Theta 搜索 ...
+[SEARCH] enter lazy_theta_star_constrained: grid=(173, 261, 17), start=(106, 66, 14), goal=(66, 193, 2)
+[EXIT] 终止条件触发: 当前 (66, 193, 2), 距离 0.00 < 2.5
+[DEBUG] 最接近终点节点: (66, 193, 2), 偏差=0.00 体素
+[STEP3] 执行路径平滑 ...
+[TIME] search=2.97s  smooth=0.19s  search+smooth=3.16s
+[RESULT 22] ok=True
+[CHECK] end_idx_dist = 0.00 (<2.5 ?)  end_idx=[ 66 193   2] goal_idx=[ 66 193   2]  grid_shape=(173, 261, 17)  scale=1.0
+Path length   = 4546.8
+Straight dist = 4002.5
+Stretch       = 1.136
+Search time   = 2.97s
+Smooth time   = 0.19s
+Plan+Smooth   = 3.16s
+[ROUND 22] END
+[Open3D WARNING] Using a shader with lighting but geometry has no normals.
+[Open3D WARNING] Using a shader with lighting but geometry has no normals.
+
+================================================================================
+[ROUND 23] START
+Start = (-5510.790811878334, 1077.0610001768496, 11.348094645515772)
+Goal  = (-2486.3918277815424, -59.971946684250725, 943.4129403703748)
+================================================================================
+[STEP1] 读取并下采样地形 ...
+[DEBUG] simplify_vertex_clustering(voxel_size=5.0) 后 mesh_s 顶点数 = 594282
+
+[STEP2] ROI 裁剪 scale=1.0 ...
+[INFO] ROI点数=298244
+[DEBUG] Grid 建立完成: 尺寸=(210,147,37)
+s_idx = [54 92  2]
+g_idx = [155  54  33]
+top_idx at goal XY = 29
+grid[g_idx] = 0
+[STEP2.4] binary_dilation begin: inflate_layers=2, grid_shape=(210, 147, 37)
+[STEP2.4] binary_dilation done: 0.01s
+[STEP2.5] 开始 Lazy-Theta 搜索 ...
+[SEARCH] enter lazy_theta_star_constrained: grid=(210, 147, 37), start=(54, 92, 2), goal=(155, 54, 33)
+[EXIT] 终止条件触发: 当前 (155, 54, 33), 距离 0.00 < 2.5
+[DEBUG] 最接近终点节点: (155, 54, 33), 偏差=0.00 体素
+[STEP3] 执行路径平滑 ...
+[TIME] search=0.69s  smooth=0.16s  search+smooth=0.85s
+[RESULT 23] ok=True
+[CHECK] end_idx_dist = 0.00 (<2.5 ?)  end_idx=[155  54  33] goal_idx=[155  54  33]  grid_shape=(210, 147, 37)  scale=1.0
+Path length   = 3925.0
+Straight dist = 3362.8
+Stretch       = 1.167
+Search time   = 0.69s
+Smooth time   = 0.16s
+Plan+Smooth   = 0.85s
+[ROUND 23] END
+[Open3D WARNING] Using a shader with lighting but geometry has no normals.
+[Open3D WARNING] Using a shader with lighting but geometry has no normals.
+
+================================================================================
+[ROUND 24] START
+Start = (-862.6666300709649, -622.7305965022538, 605.0917102447086)
+Goal  = (-4834.879372325306, -16.527215620121297, 224.70311103433528)
+================================================================================
+[STEP1] 读取并下采样地形 ...
+[DEBUG] simplify_vertex_clustering(voxel_size=5.0) 后 mesh_s 顶点数 = 594282
+
+[STEP2] ROI 裁剪 scale=1.0 ...
+[INFO] ROI点数=360664
+[DEBUG] Grid 建立完成: 尺寸=(268,156,18)
+s_idx = [199  67  15]
+g_idx = [67 87  2]
+top_idx at goal XY = 1
+grid[g_idx] = 0
+[STEP2.4] binary_dilation begin: inflate_layers=2, grid_shape=(268, 156, 18)
+[STEP2.4] binary_dilation done: 0.01s
+[STEP2.5] 开始 Lazy-Theta 搜索 ...
+[SEARCH] enter lazy_theta_star_constrained: grid=(268, 156, 18), start=(199, 67, 15), goal=(67, 87, 2)
+[SEARCH] t=5.0s  expanded=1080  open=2044  best_f=196.82  current=(169, 78, 12)
+[SEARCH] t=10.0s  expanded=1579  open=1725  best_f=198.03  current=(170, 77, 9)
+[EXIT] 终止条件触发: 当前 (67, 87, 2), 距离 0.00 < 2.5
+[DEBUG] 最接近终点节点: (67, 87, 2), 偏差=0.00 体素
+[STEP3] 执行路径平滑 ...
+[TIME] search=10.15s  smooth=0.15s  search+smooth=10.30s
+[RESULT 24] ok=True
+[CHECK] end_idx_dist = 0.00 (<2.5 ?)  end_idx=[67 87  2] goal_idx=[67 87  2]  grid_shape=(268, 156, 18)  scale=1.0
+Path length   = 4658.8
+Straight dist = 4036.2
+Stretch       = 1.154
+Search time   = 10.15s
+Smooth time   = 0.15s
+Plan+Smooth   = 10.30s
+[ROUND 24] END
+[Open3D WARNING] Using a shader with lighting but geometry has no normals.
+[Open3D WARNING] Using a shader with lighting but geometry has no normals.
+
+================================================================================
+[ROUND 25] START
+Start = (-3272.5480094642107, 3761.3961150628, 209.58738056403678)
+Goal  = (-4010.7026818930053, 2061.127275285855, 160.65784919140913)
+================================================================================
+[STEP1] 读取并下采样地形 ...
+[DEBUG] simplify_vertex_clustering(voxel_size=5.0) 后 mesh_s 顶点数 = 594282
+
+[STEP2] ROI 裁剪 scale=1.0 ...
+[INFO] ROI点数=98322
+[DEBUG] Grid 建立完成: 尺寸=(88,120,7)
+s_idx = [55 88  4]
+g_idx = [31 31  2]
+top_idx at goal XY = 1
+grid[g_idx] = 0
+[STEP2.4] binary_dilation begin: inflate_layers=2, grid_shape=(88, 120, 7)
+[STEP2.4] binary_dilation done: 0.00s
+[STEP2.5] 开始 Lazy-Theta 搜索 ...
+[SEARCH] enter lazy_theta_star_constrained: grid=(88, 120, 7), start=(55, 88, 4), goal=(31, 31, 2)
+[EXIT] 终止条件触发: 当前 (31, 31, 2), 距离 0.00 < 2.5
+[DEBUG] 最接近终点节点: (31, 31, 2), 偏差=0.00 体素
+[STEP3] 执行路径平滑 ...
+[TIME] search=0.06s  smooth=0.08s  search+smooth=0.14s
+[RESULT 25] ok=True
+[CHECK] end_idx_dist = 0.00 (<2.5 ?)  end_idx=[31 31  2] goal_idx=[31 31  2]  grid_shape=(88, 120, 7)  scale=1.0
+Path length   = 1898.4
+Straight dist = 1854.2
+Stretch       = 1.024
+Search time   = 0.06s
+Smooth time   = 0.08s
+Plan+Smooth   = 0.14s
+[ROUND 25] END
+[Open3D WARNING] Using a shader with lighting but geometry has no normals.
+[Open3D WARNING] Using a shader with lighting but geometry has no normals.
+
+================================================================================
+[ROUND 26] START
+Start = (-448.6141119526483, -1256.9685008474746, 843.6051205963659)
+Goal  = (-1171.236158192296, -1830.1464945792668, 376.47865315411775)
+================================================================================
+[STEP1] 读取并下采样地形 ...
+[DEBUG] simplify_vertex_clustering(voxel_size=5.0) 后 mesh_s 顶点数 = 594282
+
+[STEP2] ROI 裁剪 scale=1.0 ...
+[INFO] ROI点数=24198
+[DEBUG] Grid 建立完成: 尺寸=(56,51,21)
+s_idx = [39 34 18]
+g_idx = [15 15  2]
+top_idx at goal XY = 1
+grid[g_idx] = 0
+[STEP2.4] binary_dilation begin: inflate_layers=2, grid_shape=(56, 51, 21)
+[STEP2.4] binary_dilation done: 0.00s
+[STEP2.5] 开始 Lazy-Theta 搜索 ...
+[SEARCH] enter lazy_theta_star_constrained: grid=(56, 51, 21), start=(39, 34, 18), goal=(15, 15, 2)
+[EXIT] 终止条件触发: 当前 (15, 15, 2), 距离 0.00 < 2.5
+[DEBUG] 最接近终点节点: (15, 15, 2), 偏差=0.00 体素
+[STEP3] 执行路径平滑 ...
+[TIME] search=4.66s  smooth=0.07s  search+smooth=4.73s
+[RESULT 26] ok=True
+[CHECK] end_idx_dist = 0.00 (<2.5 ?)  end_idx=[15 15  2] goal_idx=[15 15  2]  grid_shape=(56, 51, 21)  scale=1.0
+Path length   = 1098.7
+Straight dist = 1033.9
+Stretch       = 1.063
+Search time   = 4.66s
+Smooth time   = 0.07s
+Plan+Smooth   = 4.73s
+[ROUND 26] END
+[Open3D WARNING] Using a shader with lighting but geometry has no normals.
+[Open3D WARNING] Using a shader with lighting but geometry has no normals.
+
+================================================================================
+[ROUND 27] START
+Start = (-5480.612064713645, 2691.6535752913314, -18.579446798810636)
+Goal  = (-3260.534570012262, -2108.888554459721, 326.6229469906052)
+================================================================================
+[STEP1] 读取并下采样地形 ...
+[DEBUG] simplify_vertex_clustering(voxel_size=5.0) 后 mesh_s 顶点数 = 594282
+
+[STEP2] ROI 裁剪 scale=1.0 ...
+[INFO] ROI点数=524730
+[DEBUG] Grid 建立完成: 尺寸=(252,338,17)
+s_idx = [ 88 248   2]
+g_idx = [162  88  14]
+top_idx at goal XY = 11
+grid[g_idx] = 0
+[STEP2.4] binary_dilation begin: inflate_layers=2, grid_shape=(252, 338, 17)
+[STEP2.4] binary_dilation done: 0.01s
+[STEP2.5] 开始 Lazy-Theta 搜索 ...
+[SEARCH] enter lazy_theta_star_constrained: grid=(252, 338, 17), start=(88, 248, 2), goal=(162, 88, 14)
+[EXIT] 终止条件触发: 当前 (162, 88, 14), 距离 0.00 < 2.5
+[DEBUG] 最接近终点节点: (162, 88, 14), 偏差=0.00 体素
+[STEP3] 执行路径平滑 ...
+[TIME] search=1.08s  smooth=0.23s  search+smooth=1.31s
+[RESULT 27] ok=True
+[CHECK] end_idx_dist = 0.00 (<2.5 ?)  end_idx=[162  88  14] goal_idx=[162  88  14]  grid_shape=(252, 338, 17)  scale=1.0
+Path length   = 5753.8
+Straight dist = 5300.3
+Stretch       = 1.086
+Search time   = 1.08s
+Smooth time   = 0.23s
+Plan+Smooth   = 1.31s
+[ROUND 27] END
+[Open3D WARNING] Using a shader with lighting but geometry has no normals.
+[Open3D WARNING] Using a shader with lighting but geometry has no normals.
+
+================================================================================
+[ROUND 28] START
+Start = (-4007.428949875147, 3194.401089868614, 486.4562050202353)
+Goal  = (-2463.2946516587576, 398.3511726602096, 929.3897785513702)
+================================================================================
+[STEP1] 读取并下采样地形 ...
+[DEBUG] simplify_vertex_clustering(voxel_size=5.0) 后 mesh_s 顶点数 = 594282
+
+[STEP2] ROI 裁剪 scale=1.0 ...
+[INFO] ROI点数=312646
+[DEBUG] Grid 建立完成: 尺寸=(159,201,20)
+s_idx = [ 53 146   2]
+g_idx = [105  53  17]
+top_idx at goal XY = 12
+grid[g_idx] = 0
+[STEP2.4] binary_dilation begin: inflate_layers=2, grid_shape=(159, 201, 20)
+[STEP2.4] binary_dilation done: 0.01s
+[STEP2.5] 开始 Lazy-Theta 搜索 ...
+[SEARCH] enter lazy_theta_star_constrained: grid=(159, 201, 20), start=(53, 146, 2), goal=(105, 53, 17)
+[EXIT] 终止条件触发: 当前 (105, 53, 17), 距离 0.00 < 2.5
+[DEBUG] 最接近终点节点: (105, 53, 17), 偏差=0.00 体素
+[STEP3] 执行路径平滑 ...
+[TIME] search=0.47s  smooth=0.08s  search+smooth=0.56s
+[RESULT 28] ok=True
+[CHECK] end_idx_dist = 0.00 (<2.5 ?)  end_idx=[105  53  17] goal_idx=[105  53  17]  grid_shape=(159, 201, 20)  scale=1.0
+Path length   = 3277.6
+Straight dist = 3224.7
+Stretch       = 1.016
+Search time   = 0.47s
+Smooth time   = 0.08s
+Plan+Smooth   = 0.56s
+[ROUND 28] END
+[Open3D WARNING] Using a shader with lighting but geometry has no normals.
+[Open3D WARNING] Using a shader with lighting but geometry has no normals.
+
+================================================================================
+[ROUND 29] START
+Start = (-2251.560283925969, -215.5901378233118, 883.5317916010995)
+Goal  = (-1877.332810420994, 967.0048079339631, 887.9539236532218)
+================================================================================
+[STEP1] 读取并下采样地形 ...
+[DEBUG] simplify_vertex_clustering(voxel_size=5.0) 后 mesh_s 顶点数 = 594282
+
+[STEP2] ROI 裁剪 scale=1.0 ...
+[INFO] ROI点数=47845
+[DEBUG] Grid 建立完成: 尺寸=(55,82,6)
+s_idx = [21 21  2]
+g_idx = [33 60  2]
+top_idx at goal XY = 1
+grid[g_idx] = 0
+[STEP2.4] binary_dilation begin: inflate_layers=2, grid_shape=(55, 82, 6)
+[STEP2.4] binary_dilation done: 0.00s
+[STEP2.5] 开始 Lazy-Theta 搜索 ...
+[SEARCH] enter lazy_theta_star_constrained: grid=(55, 82, 6), start=(21, 21, 2), goal=(33, 60, 2)
+[EXIT] 终止条件触发: 当前 (33, 60, 2), 距离 0.00 < 2.5
+[DEBUG] 最接近终点节点: (33, 60, 2), 偏差=0.00 体素
+[STEP3] 执行路径平滑 ...
+[TIME] search=0.04s  smooth=0.05s  search+smooth=0.09s
+[RESULT 29] ok=True
+[CHECK] end_idx_dist = 0.00 (<2.5 ?)  end_idx=[33 60  2] goal_idx=[33 60  2]  grid_shape=(55, 82, 6)  scale=1.0
+Path length   = 1262.8
+Straight dist = 1240.4
+Stretch       = 1.018
+Search time   = 0.04s
+Smooth time   = 0.05s
+Plan+Smooth   = 0.09s
+[ROUND 29] END
+[Open3D WARNING] Using a shader with lighting but geometry has no normals.
+[Open3D WARNING] Using a shader with lighting but geometry has no normals.
+
+################################################################################
+# SUMMARY
+################################################################################
+Total                 : 30
+Success               : 26
+Fail(no path)         : 2
+Fail(end not reached) : 2
+Success rate          : 86.7%
+
+# --- Time (success only) ---
+[SUMMARY] Search time [s]: mean=1.663  max=10.151  std=2.614  P95=7.217
+[SUMMARY] Smooth time [s]: mean=0.129  max=0.479  std=0.089  P95=0.228
+[SUMMARY] Plan+Smooth [s]: mean=1.792  max=10.299  std=2.646  P95=7.391
+
+# --- Path (success only) ---
+[SUMMARY] Path length [m]: mean=3048.435  max=5753.782  std=1497.144  P95=5253.302
+[SUMMARY] Straight dist [m]: mean=2851.379  max=5300.294  std=1379.397  P95=5066.333
+[SUMMARY] Stretch [-]: mean=1.066  max=1.280  std=0.074  P95=1.211
+[SUMMARY] End idx dist [-]: mean=0.000  max=0.000  std=0.000  P95=0.000
+################################################################################
+

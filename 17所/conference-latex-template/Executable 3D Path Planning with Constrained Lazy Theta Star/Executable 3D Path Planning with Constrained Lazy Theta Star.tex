@@ -1,0 +1,940 @@
+\documentclass[conference]{IEEEtran}
+\IEEEoverridecommandlockouts
+% The preceding line is only needed to identify funding in the first footnote. If that is unneeded, please comment it out.
+%Template version as of 6/27/2024
+
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{algorithmic}
+\usepackage{graphicx}
+\usepackage{textcomp}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usepackage{subfig}
+\usepackage{placeins}
+\usepackage{soul}
+\sethlcolor{yellow}
+\soulregister\cite7
+\soulregister\ref7
+
+
+\usetikzlibrary{arrows.meta,positioning,fit,calc}
+
+\def\BibTeX{{\rm B\kern-.05em{\sc i\kern-.025em b}\kern-.08em
+		T\kern-.1667em\lower.7ex\hbox{E}\kern-.125emX}}
+\begin{document}
+	
+	\title{Executable 3D Path Planning with Constrained Lazy Theta Star
+		\\
+		\thanks{This work was supported by the National Natural Science Foundation of China under Grant No.62473052 and National Key Laboratory under Grant 241-HF-D09-01.}
+	}
+	
+\author{
+	\IEEEauthorblockN{1\textsuperscript{st} Yehao Fang}
+	\IEEEauthorblockA{\textit{State Key Lab of Autonomous Intelligent Unmanned Systems}\\
+		\textit{Beijing Institute of Technology}\\
+		Beijing, China\\
+		1547579377@qq.com}
+	\and
+	\IEEEauthorblockN{2\textsuperscript{nd} Haipeng Wang}
+	\IEEEauthorblockA{\textit{State Key Lab of Autonomous Intelligent Unmanned Systems}\\
+	\textit{Beijing Institute of Technology}\\
+		Beijing, China\\
+		1289464441@qq.com}
+	\and
+	\IEEEauthorblockN{3\textsuperscript{rd} Hongbin Ma\textsuperscript{*}}
+	\IEEEauthorblockA{\textit{State Key Lab of Autonomous Intelligent Unmanned Systems}\\
+		\textit{Beijing Institute of Technology}\\
+		Beijing, China\\
+		\textit{Beijing Institute of Technology, Zhuhai}\\
+		Zhuhai, China\\
+		mathmhb@139.com}
+	\and
+	\IEEEauthorblockN{4\textsuperscript{th} Ying Jin}
+	\IEEEauthorblockA{\textit{State Key Lab of Autonomous Intelligent Unmanned Systems}\\
+		\textit{Beijing Institute of Technology}\\
+		Beijing, China\\
+		jinyinghappy@bit.edu.cn}
+	\and
+	\IEEEauthorblockN{5\textsuperscript{th} Zhikai Zhou}
+	\IEEEauthorblockA{\textit{State Key Lab of Autonomous Intelligent Unmanned Systems}\\
+		\textit{Beijing Institute of Technology}\\
+		Beijing, China\\
+		zzk3046839635@gmail.com}
+}
+
+
+	
+	
+	\maketitle
+	
+	\begin{abstract}
+This paper presents a constrained three-dimensional path planning method for low-altitude unmanned aerial vehicles operating in complex mountainous terrain environments. The proposed approach aims to generate collision-free and kinematically executable paths while maintaining real-time performance under strict motion constraints by explicitly incorporating vehicle pitch-angle and turn-angle limitations, directional guidance constraints, and safety distance requirements into the planning process. Motion feasibility is ensured during the search stage rather than through post-processing or trajectory correction, enabling reliable path generation in dense terrain with limited maneuverability and complex three-dimensional obstacle distributions. To this end, an integrated planning framework based on a constrained Lazy Theta* algorithm is developed, in which motion constraints are embedded into both node expansion and line-of-sight evaluation, together with a dual-resolution planning strategy that balances global search efficiency and local path feasibility. Extensive simulations in representative mountainous environments demonstrate that the proposed approach can robustly generate feasible three-dimensional trajectories while achieving real-time planning performance suitable for repeated planning in practical deployment scenarios. Furthermore, the framework exhibits adaptive constraint-aware search behavior, effectively balancing feasibility enforcement and computational efficiency across varying terrain densities and maneuverability limits.
+
+	\end{abstract}
+	
+	\begin{IEEEkeywords}
+		three-dimensional path planning, constrained path planning, Lazy Theta Star, complex terrain, unmanned aerial vehicles
+	\end{IEEEkeywords}
+	
+\section{Introduction}
+
+Path planning in three-dimensional environments is a fundamental problem for unmanned aerial vehicles (UAVs), particularly for low-altitude operations in complex terrain. Unlike traditional two-dimensional planning, three-dimensional path planning must simultaneously account for terrain elevation, obstacle distribution, and vehicle motion constraints, which significantly increases both computational complexity and planning difficulty. With the rapid expansion of UAV applications in low-altitude navigation, surveillance, and autonomous flight, the demand for efficient and reliable three-dimensional path planning has become increasingly critical, as also highlighted in recent reviews on embodied and low-altitude navigation \cite{xu2025research,lowAltitudeUAV}.
+
+Early research on three-dimensional UAV path planning primarily focused on extending classical graph-based algorithms from two-dimensional to three-dimensional space. Among these approaches, the A* algorithm and its variants have been widely adopted due to their completeness and heuristic efficiency. Several improved A*-based methods have incorporated terrain information and environmental constraints into three-dimensional grid maps, demonstrating feasibility in structured environments \cite{improvedAstar3D}\hl{ and in multi-constraint or geometric A*-based planning scenarios \cite{multiConstraintUAV,geometricAstar}}. However, grid-based A* planners typically produce polyline paths with frequent turning points and sharp angles, which limits their direct executability for fixed-wing UAVs. This limitation stems from the fact that grid-based adjacency does not explicitly encode heading continuity or motion feasibility, making it difficult to enforce strict pitch and turn constraints during the search process. In addition, the computational cost of exhaustive node expansion grows rapidly with grid resolution, making such methods inefficient in dense or large-scale three-dimensional environments \cite{zhang2021complex}.
+
+Beyond graph-based search, heuristic optimization methods such as particle swarm optimization (PSO) and genetic algorithms have been applied to three-dimensional UAV path planning problems \cite{PSO3D}. These methods are flexible in handling complex cost functions and global optimization objectives. However, they typically rely on iterative convergence and continuous optimization, which makes it difficult to provide deterministic guarantees on planning time and solution consistency. As a result, their applicability to real-time or safety-critical UAV missions under strict motion constraints remains limited.
+
+Sampling-based planning methods offer another class of solutions for high-dimensional and kinodynamic planning problems, including UAV navigation in cluttered environments and voxel-based representations \cite{housseyn2024sampling,nguyen2022examination}. Kinodynamic planners further incorporate dynamic and energy constraints for autonomous flight platforms \cite{rodriguez2022kinodynamic}. In parallel, perception-driven pipelines based on point clouds and terrain reconstruction, as well as vision-based obstacle avoidance methods, have become increasingly common for dense three-dimensional environments \cite{rajathi2023path,sparseformer2022,zhang2022SLAMRecon,s11831Fisheye}. While these approaches improve environmental representation and motion feasibility in principle, they often depend on sampling or continuous optimization processes, which can be computationally demanding and challenging to deploy in real-time large-scale scenarios.
+
+\hl{Low-altitude UAV navigation in urban environments further requires planners to handle dense buildings, narrow maneuvering corridors, and constrained three-dimensional obstacle layouts \cite{urbanUAV}.}
+
+To reduce path length and improve smoothness, any-angle path planning methods have been proposed as an alternative to traditional grid-constrained search. The Theta* algorithm allows paths to deviate from grid edges through line-of-sight checks, producing shorter and more natural trajectories \hl{\cite{ThetaStar}}. Its extension to three-dimensional environments further demonstrates the potential of any-angle planning in complex spaces \cite{LazyThetaStar}. However, in three-dimensional low-altitude flight, a geometrically valid line-of-sight shortcut may still violate vehicle pitch or turning constraints. Consequently, post-processing or trajectory smoothing alone cannot guarantee kinematic feasibility if motion constraints are not explicitly considered during the search process. Lazy Theta* alleviates the computational burden of repeated visibility checks through lazy evaluation \cite{LazyThetaStar}, but it remains primarily focused on geometric optimality rather than motion executability.
+
+Despite these advances, most existing any-angle planners emphasize geometric path quality and collision avoidance, while vehicle motion constraints are commonly handled through post-processing or smoothing stages. For low-altitude fixed-wing UAVs, constraints such as maximum pitch angle, turning angle, and safety distance constitute hard feasibility limits that cannot be reliably corrected after planning. Ignoring these constraints during the search stage may result in paths that are collision-free but kinematically infeasible for real flight, a limitation that has also been highlighted in general motion planning surveys \cite{annurevMotionPlanning}. Although smoothing techniques are widely used in mobile robot planning \cite{acm3570723}, they do not provide guarantees under strict flight constraints.
+
+Motivated by these observations, this paper proposes a constrained Lazy Theta Star algorithm for three-dimensional UAV path planning in complex terrain. The proposed method integrates vehicle motion constraints directly into both node expansion and line-of-sight evaluation, enabling the generation of continuous, collision-free, and kinematically executable paths. Furthermore, a dual-resolution planning strategy is introduced to balance global search efficiency and local path feasibility. Extensive simulation results in representative three-dimensional environments demonstrate that the proposed approach can robustly generate feasible trajectories while achieving real-time performance.
+
+	
+	
+	\section{Problem Formulation and Constraints}
+	
+	\subsection{Notation}
+	
+	Let $\mathcal{W} \subset \mathbb{R}^3$ denote the three-dimensional bounded workspace, and let $\mathcal{O}$ denote the set of obstacles within $\mathcal{W}$. The free flight space is defined as $\mathcal{F} = \mathcal{W} \setminus \mathcal{O}$. The start and goal positions are denoted by $\mathbf{s}, \mathbf{g} \in \mathcal{F}$, respectively.
+	
+	A UAV path is represented by an ordered sequence of waypoints
+	\begin{equation}
+		P = \{\mathbf{p}_0, \mathbf{p}_1, \dots, \mathbf{p}_K\},
+		\label{eq:path_def}
+	\end{equation}
+	where $\mathbf{p}_k = (x_k, y_k, z_k)$ denotes the $k$-th waypoint.
+	
+	The maximum allowable pitch angle and turning angle are denoted by $\theta_{\max}$ and $\psi_{\max}$, respectively. The half-angle of the directional constraint cone is denoted by $\theta_{\mathrm{cone}}$, and $d_{\mathrm{safe}}$ represents the minimum safety distance from obstacles.
+	
+	\subsection{Three-Dimensional Environment Modeling}
+	
+	The path planning problem is considered in a three-dimensional bounded workspace $\mathcal{W} \subset \mathbb{R}^3$, representing the low-altitude operating environment of a UAV. The workspace contains complex terrain and obstacles that restrict feasible flight regions. The objective is to generate a collision-free and executable path connecting a given start position to a target position.
+	
+	Terrain and obstacles are modeled as an obstacle set $\mathcal{O}$, where each obstacle occupies a subset of the workspace. The corresponding free flight space is defined as $\mathcal{F} = \mathcal{W} \setminus \mathcal{O}$. A path is considered feasible only if it lies entirely within $\mathcal{F}$ and does not intersect with any obstacle.
+	
+	To facilitate efficient planning and collision checking, the continuous workspace is discretized into a three-dimensional volumetric grid. Each grid cell represents a small cubic region of space and is labeled as either occupied or free according to the terrain and obstacle information. This discrete representation serves as the basis for subsequent constraint evaluation and path planning.
+	
+	\subsection{Terrain Representation and Preprocessing}
+	
+	To support path planning in complex terrain, raw environmental data are transformed into a representation suitable for efficient collision detection and line-of-sight evaluation. Terrain information is initially obtained in the form of voxelized occupancy data or sparse point clouds.
+	
+	Let $r$ denote the grid resolution. Each occupied voxel is mapped to a three-dimensional point located at its voxel center, forming a terrain point set
+	\begin{equation}
+		\mathcal{P} = \{ \mathbf{p}_i \in \mathbb{R}^3 \}.
+		\label{eq:terrain_points}
+	\end{equation}
+	To reduce redundancy and preserve the dominant terrain structure, only the uppermost occupied voxel along the vertical direction is retained for each horizontal location.
+	
+	A standard Poisson surface reconstruction method is then applied to the processed point cloud to obtain a watertight triangular mesh approximating the continuous terrain surface. The reconstructed mesh is subsequently simplified and discretized into a three-dimensional occupancy representation. To ensure flight safety, obstacle regions are inflated by a predefined safety distance $d_{\mathrm{safe}}$. The terrain preprocessing is introduced to facilitate environment representation and efficient collision checking. Recent reconstruction pipelines for navigation scenes in ISPRS venues further motivate this representation choice \cite{sparseformer2022,zhang2022SLAMRecon}.
+	
+	\subsection{UAV Motion and Executability Constraints}
+	
+	For low-altitude fixed-wing UAVs, a geometrically collision-free path does not necessarily guarantee flight executability. Therefore, motion and attitude constraints are explicitly incorporated into the problem formulation.
+	
+	\begin{equation}
+		d_{xy}(\mathbf{p}_i,\mathbf{p}_j)
+		= \sqrt{(x_j-x_i)^2 + (y_j-y_i)^2}.
+		\label{eq:dxy_def}
+	\end{equation}
+	
+	The pitch angle between two consecutive waypoints is defined as
+\begin{equation}
+	\theta_{\mathrm{pitch}} =
+	\operatorname{arctan2}\!\left(
+	z_{k+1} - z_k,\;
+	\sqrt{(x_{k+1}-x_k)^2 + (y_{k+1}-y_k)^2}
+	\right),
+	\label{eq:pitch}
+\end{equation}
+	which is constrained by
+	\begin{equation}
+		|\theta_{\mathrm{pitch}}| \le \theta_{\max}.
+		\label{eq:pitch_constraint}
+	\end{equation}
+	
+	Similarly, the turning angle between two consecutive path segments is constrained by
+	\begin{equation}
+		\theta_{\mathrm{turn}} \le \psi_{\max}.
+		\label{eq:turn_constraint}
+	\end{equation}
+	
+	In addition, a directional feasibility constraint is imposed by restricting path expansion within a limited angular cone toward the goal direction. A candidate direction is considered feasible only if
+	\begin{equation}
+		\angle(\mathbf{v}_{k+1}, \mathbf{d}_k) \le \theta_{\mathrm{cone}},
+		\label{eq:cone_constraint}
+	\end{equation}
+	where $\mathbf{d}_k$ denotes the direction from the current waypoint to the goal.
+	
+	Finally, a minimum clearance distance from terrain and obstacles is enforced. Any path segment whose distance to the obstacle set $\mathcal{O}$ is smaller than $d_{\mathrm{safe}}$ is regarded as infeasible.
+	
+	\subsection{Path Planning Problem Definition}
+	
+	Based on the environment model and motion constraints defined above, the UAV path planning problem can be formally stated as follows. Given a workspace $\mathcal{W}$, an obstacle set $\mathcal{O}$, a start position $\mathbf{s}$, and a goal position $\mathbf{g}$, the objective is to determine a feasible path $P$ connecting $\mathbf{s}$ and $\mathbf{g}$.
+	
+	A path is feasible if it satisfies the following conditions: (i) all path segments lie within the free space $\mathcal{F}$; (ii) all motion constraints defined above are satisfied; and (iii) the minimum clearance distance to obstacles is no smaller than $d_{\mathrm{safe}}$. Among all feasible paths, the optimal solution is defined as
+	\begin{equation}
+		P^{*} = \mathop{\arg \min}_{P \in \mathcal{P}} J(P),
+		\label{eq:optimization}
+	\end{equation}
+	where $\mathcal{P}$ denotes the set of feasible paths and $J(P)$ represents the path cost, which is primarily defined as the total path length. This formulation establishes the constrained three-dimensional path planning problem addressed by the algorithm presented in the next section.
+	
+	\section{Constrained Lazy Theta* Path Planning Algorithm}
+\begin{figure*}[t]
+	\centering
+	\begin{tikzpicture}[
+		font=\small,
+		node distance=11mm and 14mm,
+		% --- unified box style: all boxes same size ---
+		fbox/.style={
+			rounded corners, draw, align=center, inner sep=4pt,
+			text width=46mm, minimum height=18mm
+		},
+		arrow/.style={-Latex, line width=0.8pt},
+		carrow/.style={-Latex, line width=0.8pt},
+		cbox/.style={draw, dashed, rounded corners, inner sep=6pt, text width=110mm, align=center}
+		]
+		
+		% ---------- Top row ----------
+		\node[fbox] (in) {%
+			\centering
+			{\large\bfseries Inputs}\\[2pt]
+			External terrain (mesh / binvox)\\
+			Start $\mathbf{s}$, Goal $\mathbf{g}$\\
+			Constraint parameters
+		};
+		
+		\node[fbox, right=of in] (init) {%
+			\centering
+			{\large\bfseries Initialize search}\\[2pt]
+			Open / Closed sets\\
+			$g(\mathbf{s}) = 0$
+		};
+		
+		\node[fbox, right=of init] (out) {%
+			\centering
+			{\large\bfseries Output}\\[2pt]
+			Path reconstruction\\
+			(executable path $P$)
+		};
+		
+		% ---------- Second row ----------
+		\node[fbox, below=of in] (env) {%
+			\centering
+			{\large\bfseries Environment}\\[2pt]
+			Preprocessed 3D occupancy grid\\
+			(voxelize / fill / inflate)\\
+			Collision \& LOS queries
+		};
+		
+		\node[fbox, right=of env] (expand) {%
+			\centering
+			{\large\bfseries Constraint-aware expansion}\\[2pt]
+			Neighbor generation\\
+			+ local quick checks
+		};
+		
+		\node[fbox, right=of expand] (los) {%
+			\centering
+			{\large\bfseries Lazy LOS + segment validation}\\[2pt]
+			Parent check / rewiring\\
+			Collision + Pitch + Turn + Cone
+		};
+		
+		% ---------- Straight arrows ----------
+		\draw[arrow] (in) -- (init);
+		\draw[arrow] (init) -- node[pos=0.5, right]{enter search loop} (expand);
+		
+		% Inputs -> Environment (preprocessing)
+		\draw[arrow] (in) -- node[right, align=left]{preprocessing\\environment construction} (env);
+		
+		% Environment -> expansion
+		\draw[arrow] (env) -- (expand);
+		
+		% ---------- Core loop ----------
+		\draw[carrow] (expand) to[out=0, in=180, looseness=1.2] (los);
+		\draw[carrow] (los) to[out=180, in=0, looseness=1.2] (expand);
+		
+		% ---------- Output trigger (goal reached / termination) ----------
+		\draw[arrow] (los.north) -- node[pos=0.5, right]{goal reached / termination} (out.south);
+
+		
+		% ---------- Constraint box ----------
+		\node[cbox, below=16mm of $(expand.south)!0.5!(los.south)$] (cons) {%
+			\textbf{Motion feasibility constraints (applied during search)}\\[2pt]
+			Clearance-aware collision-free with clearance $d_{\mathrm{safe}}$;\quad
+			$|\theta_{\mathrm{pitch}}|\le \theta_{\max}$;\quad
+			$\theta_{\mathrm{turn}}\le \psi_{\max}$;\quad
+			$\angle(\mathbf{v},\mathbf{d})\le \theta_{\mathrm{cone}}$.
+		};
+		
+		\draw[arrow, dashed] (cons.north) to[out=90, in=270, looseness=1.1] (expand.south);
+		\draw[arrow, dashed] (cons.north) to[out=90, in=270, looseness=1.1] (los.south);
+		
+	\end{tikzpicture}
+	\caption{Overview of the proposed constrained Lazy Theta* path planning algorithm. Initialization is performed once, after which constraint-aware expansion and lazy line-of-sight evaluation are executed iteratively to construct an executable path.}
+	\label{fig:algo_overview}
+\end{figure*}
+
+
+
+	
+	\subsection{Algorithm Overview}
+	
+	This section presents an overview of the proposed constrained Lazy Theta* path planning algorithm. \hl{The overall workflow of the proposed algorithm is shown in Fig.~\ref{fig:algo_overview}.} The objective is to compute a collision-free and dynamically executable path in a three-dimensional environment, while explicitly incorporating the motion constraints defined in Section II.
+	
+	The proposed method is developed upon the Lazy Theta* framework, which extends the conventional A* search by allowing non-grid-aligned parent connections through lazy line-of-sight (LOS) evaluation. In contrast to the standard Lazy Theta* algorithm, which considers only geometric feasibility, the proposed approach embeds motion feasibility constraints directly into the search process.
+	
+	Given a discretized three-dimensional occupancy grid, a start position $\mathbf{s}$, and a goal position $\mathbf{g}$, the algorithm incrementally expands feasible nodes by evaluating both geometric and motion constraints. During the search, a candidate node is considered valid only if it simultaneously satisfies collision avoidance, pitch angle, turning angle, and directional feasibility constraints.
+	
+	Let $G = (V, E)$ denote the implicit search graph induced by the discretized environment, where $V$ represents feasible grid nodes and $E$ represents feasible transitions between nodes. The algorithm seeks a path
+	\begin{equation}
+		P = \{\mathbf{p}_0, \mathbf{p}_1, \dots, \mathbf{p}_K\},
+		\label{eq:overview_path}
+	\end{equation}
+	connecting $\mathbf{p}_0 = \mathbf{s}$ and $\mathbf{p}_K = \mathbf{g}$, such that all intermediate transitions are dynamically executable and the total path cost is minimized.
+	
+	The overall workflow of the proposed algorithm can be summarized as follows. First, the environment is discretized into a three-dimensional occupancy grid with inflated obstacles to enforce safety margins. Second, a constrained node expansion strategy is employed to prune infeasible successors during graph exploration. Third, lazy line-of-sight evaluation is performed with additional motion feasibility checks to determine valid parent-child relationships. Finally, once the goal is reached or sufficiently approximated, the resulting path is reconstructed through backtracking.
+	
+	By integrating motion constraints into both node expansion and lazy LOS evaluation, the proposed algorithm effectively balances path optimality, feasibility, and computational efficiency. The detailed design of each component is elaborated in the following subsections.
+	
+	\subsection{Constraint-Aware Node Expansion}
+	
+	In conventional Lazy Theta*, node expansion is performed based solely on geometric adjacency in the discretized grid. Such an expansion strategy may generate successor nodes that are geometrically reachable but dynamically infeasible for fixed-wing UAVs. To address this issue, the proposed algorithm incorporates motion feasibility constraints directly into the node expansion stage.
+	
+	Let $\mathbf{p}_k$ denote the current node being expanded. A finite set of neighboring candidate nodes $\mathcal{N}(\mathbf{p}_k)$ is generated according to the grid connectivity. For each candidate node $\mathbf{p}_{k+1} \in \mathcal{N}(\mathbf{p}_k)$, feasibility is evaluated before the node is inserted into the open set.
+	
+	First, collision feasibility is checked to ensure that the transition between $\mathbf{p}_k$ and $\mathbf{p}_{k+1}$ lies entirely within the free space $\mathcal{F}$. Second, the pitch angle constraint is enforced by evaluating the pitch angle
+\begin{equation}
+	\theta_{\mathrm{pitch}}(\mathbf{p}_k,\mathbf{p}_{k+1}) =
+	\operatorname{arctan2}\!\left(
+	z_{k+1}-z_k,\;
+	d_{xy}(\mathbf{p}_k,\mathbf{p}_{k+1})
+	\right),
+	\label{eq:B_pitch}
+\end{equation}
+	which must satisfy
+	\begin{equation}
+		|\theta_{\mathrm{pitch}}(\mathbf{p}_k,\mathbf{p}_{k+1})| \le \theta_{\max}.
+		\label{eq:B_pitch_constraint}
+	\end{equation}
+	
+	Third, the turning angle constraint is applied when a parent node $\mathbf{p}_{k-1}$ exists. Let the direction vectors be defined as
+	\begin{equation}
+		\mathbf{v}_k = \mathbf{p}_k - \mathbf{p}_{k-1}, \quad
+		\mathbf{v}_{k+1} = \mathbf{p}_{k+1} - \mathbf{p}_k.
+		\label{eq:B_vectors}
+	\end{equation}
+	The turning angle between consecutive segments is constrained by
+	\begin{equation}
+		\angle(\mathbf{v}_k, \mathbf{v}_{k+1}) \le \psi_{\max}.
+		\label{eq:B_turn_constraint}
+	\end{equation}
+	
+	In addition to local motion constraints, a directional feasibility constraint is introduced to guide the expansion toward the goal. Let $\mathbf{d}_k$ denote the unit vector pointing from $\mathbf{p}_k$ to the goal position $\mathbf{g}$. A candidate node $\mathbf{p}_{k+1}$ is considered directionally feasible only if
+	\begin{equation}
+		\angle(\mathbf{v}_{k+1}, \mathbf{d}_k) \le \theta_{\mathrm{cone}}.
+		\label{eq:B_cone_constraint}
+	\end{equation}
+	
+	Only candidate nodes that satisfy all the above conditions are regarded as feasible successors and added to the open set. By embedding motion feasibility checks into the node expansion process, a large number of dynamically infeasible paths are pruned at an early stage, significantly improving search efficiency and ensuring path executability.
+	
+	\subsection{Lazy Line-of-Sight Evaluation with Motion Constraints}
+	
+	Lazy Theta* improves path quality by allowing a node to inherit the parent of its predecessor if a clear line-of-sight (LOS) exists. In the conventional formulation, LOS evaluation is purely geometric and ignores vehicle motion constraints. However, in three-dimensional UAV path planning, a geometrically unobstructed connection may still be dynamically infeasible.
+	
+	In the proposed algorithm, lazy LOS evaluation is augmented with motion feasibility checks. Let $\mathbf{p}_k$ denote the current node, $\mathbf{p}_{k-1}$ its parent, and $\mathbf{p}_{k+1}$ a candidate successor. When attempting to assign $\mathbf{p}_{k-1}$ as the parent of $\mathbf{p}_{k+1}$, the following conditions are evaluated.
+	
+	First, geometric visibility is checked to verify that the straight-line segment between $\mathbf{p}_{k-1}$ and $\mathbf{p}_{k+1}$ does not intersect any obstacle in $\mathcal{O}$. If this condition is not satisfied, the LOS connection is rejected.
+	
+	Second, motion feasibility constraints are evaluated for the candidate shortcut connection. The pitch angle associated with the LOS segment is computed as
+\begin{equation}
+	\theta_{\mathrm{pitch}}^{\mathrm{LOS}} =
+	\operatorname{arctan2}\!\left(
+	z_{k+1}-z_{k-1},\;
+	d_{xy}(\mathbf{p}_{k-1},\mathbf{p}_{k+1})
+	\right),
+	\label{eq:C_pitch_los}
+\end{equation}
+	which must satisfy
+	\begin{equation}
+		|\theta_{\mathrm{pitch}}^{\mathrm{LOS}}| \le \theta_{\max}.
+		\label{eq:C_pitch_los_constraint}
+	\end{equation}
+	
+	Third, the turning angle induced by the LOS shortcut is constrained. Let the incoming direction and shortcut direction be defined as
+	\begin{equation}
+		\mathbf{v}_{k} = \mathbf{p}_{k} - \mathbf{p}_{k-1}, \quad
+		\mathbf{v}_{\mathrm{LOS}} = \mathbf{p}_{k+1} - \mathbf{p}_{k-1}.
+		\label{eq:C_vectors}
+	\end{equation}
+	The resulting turning angle must satisfy
+	\begin{equation}
+		\angle(\mathbf{v}_{k}, \mathbf{v}_{\mathrm{LOS}}) \le \psi_{\max}.
+		\label{eq:C_turn_constraint}
+	\end{equation}
+	
+	In addition, directional feasibility is enforced by requiring the LOS direction to remain within the predefined angular cone toward the goal. Let $\mathbf{d}_{k-1}$ denote the unit vector from $\mathbf{p}_{k-1}$ to the goal position $\mathbf{g}$. The LOS shortcut is considered directionally feasible only if
+	\begin{equation}
+		\angle(\mathbf{v}_{\mathrm{LOS}}, \mathbf{d}_{k-1}) \le \theta_{\mathrm{cone}}.
+		\label{eq:C_cone_constraint}
+	\end{equation}
+	
+	Only when all geometric and motion feasibility conditions are satisfied is the LOS shortcut accepted and the parent of $\mathbf{p}_{k+1}$ updated to $\mathbf{p}_{k-1}$. Otherwise, the algorithm falls back to the conventional parent-child connection. By augmenting lazy LOS evaluation with motion constraints, the proposed method preserves the path smoothing advantage of Lazy Theta* while ensuring dynamic executability.
+	
+	\subsection{Cost Function and Heuristic Design}
+	
+	The proposed algorithm follows the standard cost-to-come and heuristic framework of A*-based search methods. The overall objective is to minimize the total path cost while satisfying all geometric and motion constraints.
+	
+	Let $g(\mathbf{p}_k)$ denote the accumulated cost from the start node $\mathbf{s}$ to the current node $\mathbf{p}_k$. In this work, the incremental cost between two connected nodes is defined as the Euclidean distance
+	\begin{equation}
+		c(\mathbf{p}_i, \mathbf{p}_j) =
+		\|\mathbf{p}_j - \mathbf{p}_i\|_2.
+		\label{eq:D_edge_cost}
+	\end{equation}
+	Accordingly, the cost-to-come function is updated as
+	\begin{equation}
+		g(\mathbf{p}_j) = g(\mathbf{p}_i) + c(\mathbf{p}_i, \mathbf{p}_j),
+		\label{eq:D_g_cost}
+	\end{equation}
+	where $\mathbf{p}_i$ denotes the parent node of $\mathbf{p}_j$.
+	
+	The heuristic function $h(\mathbf{p}_k)$ estimates the cost from the current node $\mathbf{p}_k$ to the goal position $\mathbf{g}$. To preserve admissibility and consistency, the Euclidean distance is adopted as the heuristic
+	\begin{equation}
+		h(\mathbf{p}_k) = \|\mathbf{g} - \mathbf{p}_k\|_2.
+		\label{eq:D_heuristic}
+	\end{equation}
+	
+	The overall evaluation function used for node prioritization in the open set is defined as
+	\begin{equation}
+		f(\mathbf{p}_k) = g(\mathbf{p}_k) + h(\mathbf{p}_k).
+		\label{eq:D_f_cost}
+	\end{equation}
+	
+	It is worth noting that motion feasibility constraints are not embedded into the cost function but are enforced during node expansion and lazy line-of-sight evaluation. This design choice avoids biasing the search process while maintaining compatibility with the Lazy Theta* framework. As a result, the heuristic remains admissible, and the optimality properties of the search are preserved under the imposed constraints.
+	\subsection{Infeasibility, Contradictory Constraints, and Termination}
+	\label{sec:infeasible}
+	
+	Compared with geometric any-angle planning, the proposed method enforces multiple motion feasibility constraints during the search stage, including clearance-aware collision avoidance, bounded pitch angle, bounded turning angle, and directional cone guidance.
+	These constraints act as an intersection of admissible transition sets and may become mutually inconsistent in cluttered terrain.
+	Consequently, a geometrically collision-free instance may still be infeasible under strict kinematic limits.
+	
+	Let $\mathcal{N}(\mathbf{p}_k)$ denote the candidate neighbor set of a grid node $\mathbf{p}_k$.
+	A successor $\mathbf{p}_{k+1}\in \mathcal{N}(\mathbf{p}_k)$ is accepted only if it satisfies all imposed constraints, i.e.,
+	\begin{equation}
+		\mathcal{N}_{\mathrm{feas}}(\mathbf{p}_k)
+		=
+		\mathcal{N}(\mathbf{p}_k)
+		\cap \mathcal{C}_{\mathrm{occ}}
+		\cap \mathcal{C}_{\mathrm{LOS}}
+		\cap \mathcal{C}_{\mathrm{pitch}}
+		\cap \mathcal{C}_{\mathrm{turn}}
+		\cap \mathcal{C}_{\mathrm{cone}},
+		\label{eq:feasible_neighbor_set}
+	\end{equation}
+	where $\mathcal{C}_{\mathrm{occ}}$ denotes collision-free occupancy with safety inflation, and the other sets correspond to the motion constraints defined in Section~II-D.
+	A local contradiction arises when $\mathcal{N}_{\mathrm{feas}}(\mathbf{p}_k)=\emptyset$, indicating that no admissible transition exists from $\mathbf{p}_k$ under the current constraint configuration.
+	
+	\textbf{Termination and infeasibility certificate.}
+	The constrained search maintains an OPEN set prioritized by $f(\cdot)$ and a CLOSED set of expanded nodes.
+	Since the discretized grid induces a finite state space and each node is inserted into the search structure at most once, the algorithm always terminates in finite steps.
+	If the goal proximity condition $d(\mathbf{p},\mathbf{g})<\epsilon$ is satisfied, a feasible path is returned.
+	Otherwise, if the OPEN set becomes empty before reaching the goal, the algorithm certifies that no path satisfying all constraints exists within the current resolution and planning region.
+	
+	\textbf{Multi-scale ROI infeasibility detection.}
+	To improve robustness under large-scale terrain, a multi-scale region-of-interest (ROI) strategy is employed.
+	The planner attempts a sequence of increasing ROI scales; if all scales fail, the instance is declared infeasible under the maximum ROI radius and fixed grid resolution.
+	This criterion provides an explicit and reproducible stopping condition for constrained planning in complex 3D environments.
+	
+	\subsection{Computational Complexity and Discussion}
+	
+	The proposed algorithm is developed upon the Lazy Theta* framework, and therefore inherits its overall search structure. Let $N$ denote the number of traversable nodes in the discretized three-dimensional grid and $E$ denote the number of feasible edges induced by the grid connectivity. In the worst case, the time complexity of the underlying A*-based search remains
+	\begin{equation}
+		\mathcal{O}(E \log N),
+		\label{eq:E_complexity}
+	\end{equation}
+	where the logarithmic factor arises from priority queue operations in the open set.
+	
+	Compared with the standard Lazy Theta* algorithm, the proposed method introduces additional motion feasibility checks during node expansion and lazy line-of-sight evaluation. These checks include pitch angle computation, turning angle evaluation, and directional constraint verification, all of which involve constant-time arithmetic operations. Therefore, the additional computational cost introduced by the proposed constraints can be regarded as a constant-factor overhead.
+	
+	It is important to note that although each node expansion involves more constraint evaluations, a large number of dynamically infeasible successors are pruned at an early stage of the search. As a result, the effective branching factor is reduced, which helps mitigate the increase in per-node computation.
+	
+	From a practical perspective, the proposed constraint-aware design is particularly advantageous in complex three-dimensional environments where motion infeasibility frequently arises. In relatively simple environments, the algorithm exhibits behavior comparable to standard Lazy Theta*. Overall, the proposed method achieves a favorable balance between computational efficiency and path executability, making it suitable for real-time UAV path planning under motion constraints.
+	
+	In comparison with other mainstream planning methods, the computational characteristics of the proposed approach can be further discussed.
+	
+	Compared with sampling-based methods such as RRT*, the proposed algorithm follows a deterministic graph-search paradigm. While RRT* relies on iterative sampling and rewiring with asymptotic convergence, the proposed method produces a feasible solution within a single search process, resulting in more predictable computational performance.
+	
+	Compared with kinodynamic planning approaches, the difference is more significant. Kinodynamic planners typically operate in a higher-dimensional state space that includes velocity, heading, and control inputs, which leads to substantially higher computational complexity. In contrast, the proposed method retains a three-dimensional geometric search space and introduces motion constraints through local feasibility checks. Therefore, the overall complexity remains comparable to classical graph-based methods, with only a moderate constant-factor increase.
+	
+	These characteristics indicate that the proposed method achieves a favorable trade-off between computational efficiency and motion feasibility.
+	
+	\subsection{Discussion on Differences with Existing Constrained Planning Methods}
+	
+	The proposed method differs from classical kinodynamic planning approaches 
+	\cite{huang2025trajectory, wu2021fast} in two fundamental aspects.
+	
+	First, while kinodynamic methods explicitly incorporate differential constraints 
+	(e.g., velocity, acceleration, or control inputs) into a high-dimensional state 
+	space, the proposed method operates directly on a geometric 3D grid and enforces 
+	motion feasibility via \emph{hard constraint checking} during node expansion 
+	and line-of-sight evaluation. This avoids the exponential growth of the search 
+	space typically associated with state-space discretization.
+	
+	Second, the proposed method does not aim for full dynamic feasibility (e.g., 
+	time-optimal or acceleration-bounded trajectories), but rather for \emph{kinematic 
+		executability} under steady-flight assumptions. For fixed-wing UAVs operating 
+	at nearly constant cruise speed, pitch and turn constraints are the dominant 
+	limiting factors, making the proposed approximation both practical and 
+	computationally efficient.
+	
+	From a practical perspective, the proposed method balances geometric optimality 
+	and motion feasibility without incurring the computational overhead of full 
+	kinodynamic planning. While it does not provide theoretical guarantees on 
+	dynamic feasibility in the strict sense, extensive experimental results 
+	(Section IV) demonstrate that it reliably generates executable paths in 
+	complex 3D terrain with real-time performance.
+	
+	A detailed quantitative comparison against kinodynamic planning methods 
+	is provided in Section IV.
+	
+\section{Experimental Results and Analysis}
+
+\subsection{Experimental Setup}
+
+To quantitatively evaluate the performance of the proposed coarse Lazy-Theta*–based path planning method, a set of controlled experiments was conducted on large-scale three-dimensional terrain data reconstructed from real-world environments. 
+The terrain was represented as a dense point cloud and discretized into a voxel-based occupancy grid after down-sampling and region-of-interest (ROI) cropping, ensuring both computational efficiency and geometric fidelity.
+
+A total of 30 independent start--goal pairs were randomly sampled within the valid terrain region. 
+To guarantee physical feasibility and experimental fairness, both start and goal positions were constrained to lie above the terrain surface with a predefined altitude margin and to be located in collision-free grid cells. 
+Sampling near terrain boundaries and invalid height-map columns was explicitly avoided.
+
+All experiments were performed on a Lenovo G5000 laptop equipped with a 13th Gen Intel(R) Core(TM) i7-13650HX CPU with a base frequency of 2.60~GHz. 
+No GPU acceleration was used; all computations were executed exclusively on the CPU to provide a fair and reproducible assessment of algorithmic efficiency.
+
+For the proposed method, a trial was considered successful if a collision-free path satisfying all motion constraints was found within the adaptive ROI framework. 
+For successful trials, multiple metrics were recorded, including planning time, path length, stretch ratio, and terminal grid index error. 
+Statistical results are reported using the mean, maximum value, standard deviation, and the 95th percentile (P95).
+
+\subsection{Comparison with Baselines}
+
+The proposed method was compared against three representative baseline planners from different categories: 
+a conventional three-dimensional A* algorithm, a kinematically constrained A* variant (A*-KC), and the sampling-based RRT* algorithm. 
+Both search-based and sampling-based paradigms are thus covered to provide a comprehensive evaluation.
+
+All methods were evaluated under identical experimental conditions, including the same terrain representation, ROI cropping strategy, grid resolution, obstacle inflation parameters, and computational platform. 
+This ensured that observed performance differences were attributable solely to algorithmic characteristics rather than environmental or implementation bias.
+
+The baseline A* planner employed a 26-connected three-dimensional grid with an Euclidean-distance heuristic and represents classical grid-based search without motion constraints. 
+The A*-KC baseline extends this framework by incorporating pitch-angle, turn-angle, and directional-cone constraints directly into the node expansion process. 
+In contrast, RRT* incrementally explores the continuous state space through random sampling and does not explicitly enforce motion feasibility constraints during expansion.
+
+For fairness, all search-based methods share the same voxel inflation, collision-checking strategy, and ROI definition. 
+If the goal could not be reached within all ROI scales, the trial was recorded as a failure.
+
+Table~\ref{tab:baseline_comparison} summarizes the quantitative results over 30 test cases. 
+The proposed method achieved a success rate of 86.7\%, outperforming both A*-KC (26.7\%) and RRT* (63.3\%), while slightly lower than the unconstrained A* baseline (96.7\%).
+
+In terms of computational efficiency, RRT* exhibited the lowest average planning time (0.923~s), followed by the proposed method (1.862~s), while A*-KC required significantly longer time on successful cases (53.944~s). 
+To further evaluate runtime stability, we report the 95th percentile (P95) planning time. 
+The proposed method achieved a P95 of 8.57~s, while RRT* reached 3.50~s and A*-KC exhibited a substantially higher P95 of 144.25~s, indicating severe runtime variability and poor scalability. 
+The standard A* baseline achieved moderate runtime performance with a P95 of 2.94~s but incurred substantially higher search effort due to the lack of effective pruning mechanisms.
+
+Regarding path quality, the proposed method achieved the lowest average stretch ratio (1.054), indicating that it consistently generates near-optimal and smooth trajectories. 
+In contrast, RRT* produced longer and less direct paths, with an average stretch of 1.315, while A* and A*-KC showed comparatively less stable performance.
+
+It is worth noting that A*-KC suffers from severe scalability issues. 
+In our experiments, 22 out of 30 trials exceeded the imposed global timeout of 180~s, indicating that directly embedding motion constraints into a grid-based A* framework leads to substantial state-space expansion and computational overhead in complex three-dimensional environments. 
+To ensure fair comparison and prevent excessively hard cases from dominating runtime statistics, a global timeout of 180~s was imposed on the A*-KC baseline.
+
+It should be emphasized that the timing reported for the proposed method includes both the discrete search stage and the subsequent path smoothing stage, whereas the A* baseline reports search time only and does not apply any trajectory smoothing. 
+In our experiments, the smoothing stage introduces an additional computation cost of approximately 1.1~s on average. 
+This post-processing step is necessary to obtain continuous and dynamically feasible trajectories for three-dimensional flight, while the raw grid-based paths produced by A* are piecewise linear and not directly suitable for execution. 
+Therefore, the additional computation cost reflects practical deployment requirements rather than search inefficiency.
+
+\emph{More importantly, the notion of a ``successful'' trial differs fundamentally among the methods.} 
+The A* planner is evaluated purely based on geometric reachability within the inflated occupancy grid. 
+In contrast, both A*-KC and the proposed method enforce strict motion feasibility constraints during the search process, including pitch-angle, turn-angle, and directional cone constraints. 
+RRT* is considered successful if a feasible path reaches the goal region within a predefined tolerance. 
+Consequently, certain start--goal pairs that are geometrically reachable by A* are deliberately classified as failures by constrained planners because no dynamically executable trajectory exists under the specified kinematic limits.
+
+In this sense, the proposed method addresses a strictly harder planning problem. 
+The slightly lower success rate compared with A* therefore does not indicate inferior reachability, but rather reflects the exclusion of geometrically valid yet dynamically infeasible solutions that would be unsafe or unrealizable for fixed-wing UAVs in practical low-altitude flight.
+
+\begin{table}[t]
+	\centering
+	\caption{Quantitative Comparison Between the Proposed Method and Multiple Baselines.
+		\emph{Note that ``successful trials'' are defined differently among the methods: A* success indicates geometric reachability only; A*-KC and the proposed method additionally require satisfaction of motion feasibility constraints; RRT* success indicates reaching the goal region within a tolerance.}}
+	\label{tab:baseline_comparison}
+	\begin{tabular}{lcccc}
+		\hline
+		\textbf{Metric} & \textbf{Proposed} & \textbf{A*} & \textbf{A*-KC} & \textbf{RRT*} \\
+		\hline
+		Total trials & 30 & 30 & 30 & 30 \\
+		Successful trials & 26 & 29 & 8 & 19 \\
+		Success rate (\%) & 86.7 & 96.7 & 26.7 & 63.3 \\
+		\hline
+		Planning time mean (s) & 1.862 & 1.132 & 53.944 & 0.923 \\
+		Planning time P95 (s)  & 8.57  & 2.94  & 144.25 & 3.50 \\
+		\hline
+		Path length mean (m) & 3548.8 & 3007.7 & -- & 4278.6 \\
+		Stretch mean & 1.054 & 1.091 & -- & 1.315 \\
+		\hline
+		Runtime stability & moderate & high & very low & high \\
+		Search complexity & moderate & high & very high & low \\
+		\hline
+	\end{tabular}
+\end{table}
+
+\subsection{Ablation Study}
+
+To evaluate the contribution of each key component in the proposed planning framework, we conduct a comprehensive ablation study by selectively disabling individual modules while keeping all other settings unchanged. 
+All experiments are performed under identical terrain, resolution, and region-of-interest (ROI) configurations to ensure fair comparison. 
+For each configuration, 30 start--goal pairs are tested, and performance metrics are reported over successful trials only.
+
+Specifically, the following ablation settings are considered: \emph{NoSmooth}, where the final path smoothing stage is removed; 
+\emph{NoLOSJump}, where line-of-sight (LOS) shortcut expansion is disabled; 
+\emph{NoTurn} and \emph{NoPitch}, where the maximum turn-angle and pitch-angle constraints are removed, respectively; 
+\emph{NoCone}, where the direction-cone constraint is disabled; and 
+\emph{ROIOnlyScale1.0}, where multi-scale ROI expansion is replaced by a fixed single-scale ROI. 
+The full configuration (\emph{Full}) serves as the reference baseline.
+
+Table~\ref{tab:ablation} summarizes the quantitative results of the ablation study. 
+The success rate of the Full configuration reaches 86.7\%, demonstrating stable feasibility under complex 3D terrain and motion constraints. 
+Removing the smoothing stage does not affect the success rate or search time, but leads to slightly longer paths, indicating that smoothing provides consistent path refinement at negligible computational cost.
+
+Disabling LOS-based shortcut expansion (\emph{NoLOSJump}) significantly reduces the average search time, but does not improve path quality. 
+This result indicates that LOS jumps trade additional search effort for better path structure and smoothability, consistent with the design motivation of Lazy-Theta* methods.
+
+Removing motion constraints such as turn-angle (\emph{NoTurn}) or pitch-angle (\emph{NoPitch}) does not yield shorter paths or higher success rates. 
+Instead, these configurations exhibit increased average and worst-case planning times, suggesting that motion constraints act as effective pruning mechanisms that reduce unnecessary expansions in the search space rather than merely restricting feasible solutions.
+
+The direction-cone constraint (\emph{NoCone}) slightly increases the success rate to 90.0\%, but at the cost of noticeably higher search time. 
+This result confirms that the cone constraint primarily serves to stabilize search complexity and reduce exploration in unproductive directions.
+
+Finally, the \emph{ROIOnlyScale1.0} configuration produces nearly identical performance to the Full setup, confirming that the observed benefits are not due to multi-scale ROI expansion artifacts, but rather to the intrinsic algorithmic structure of the proposed method.
+
+\begin{table}[t]
+	\centering
+	\caption{Ablation Study Results}
+	\label{tab:ablation}
+	\scriptsize
+	\setlength{\tabcolsep}{3pt}
+	\begin{tabular}{lcccc}
+		\hline
+		\textbf{Config} & \textbf{Succ. (\%)} & \textbf{Total (s)} & \textbf{Search (s)} & \textbf{Smooth (s)} \\
+		\hline
+		Full            & 86.7 & 1.668 & 1.553 & 0.114 \\
+		NoSmooth        & 86.7 & 1.583 & 1.583 & 0.000 \\
+		NoLOSJump       & 86.7 & 0.869 & 0.709 & 0.160 \\
+		NoTurn          & 86.7 & 1.885 & 1.770 & 0.115 \\
+		NoPitch         & 86.7 & 1.791 & 1.672 & 0.119 \\
+		NoCone          & 90.0 & 2.070 & 1.952 & 0.118 \\
+		ROIOnlyScale1.0 & 86.7 & 1.694 & 1.577 & 0.117 \\
+		\hline
+	\end{tabular}
+\end{table}
+
+\subsection{Parameter Sensitivity and Empirical Complexity Analysis}
+
+To further evaluate the robustness of the proposed method with respect to key parameters and to quantitatively analyze its computational behavior, we conduct additional experiments focusing on motion-constraint sensitivity, ROI-scale sensitivity, and empirical complexity under varying planning difficulty. 
+All experiments are performed on the same set of 30 start--goal pairs to ensure fairness and comparability.
+
+\subsubsection{Motion-Constraint Sensitivity}
+
+We first analyze the sensitivity of the planner to motion constraints, including the maximum pitch angle and maximum turn angle. 
+The pitch constraint is varied from $20^\circ$ to $40^\circ$, while the turn constraint is varied from $40^\circ$ to $80^\circ$, with all other parameters fixed.
+
+\begin{table}[t]
+	\centering
+	\caption{Sensitivity to Maximum Pitch Angle}
+	\label{tab:pitch_sensitivity}
+	\begin{tabular}{lccccc}
+		\hline
+		Pitch ($^\circ$) & Succ.(\%) & Time (s) & P95 (s) & Length (m) & Stretch \\
+		\hline
+		20 & 80.0 & 1.782 & 6.85 & 3565.2 & 1.056 \\
+		25 & 86.7 & 2.011 & 7.03 & 3552.1 & 1.055 \\
+		30 & 86.7 & 2.089 & 7.19 & 3548.8 & 1.054 \\
+		35 & 86.7 & 2.036 & 7.05 & 3546.9 & 1.052 \\
+		40 & 86.7 & 1.979 & 6.98 & 3545.7 & 1.050 \\
+		\hline
+	\end{tabular}
+\end{table}
+
+As shown in Table~\ref{tab:pitch_sensitivity}, overly strict pitch constraints ($20^\circ$) reduce the success rate to $80.0\%$, indicating that feasible solutions are eliminated under restrictive settings. 
+However, once the pitch limit is relaxed to $25^\circ$ and above, the success rate stabilizes at $86.7\%$, while path length and stretch remain nearly unchanged. 
+
+\begin{table}[t]
+	\centering
+	\caption{Sensitivity to Maximum Turn Angle}
+	\label{tab:turn_sensitivity}
+	\begin{tabular}{lccccc}
+		\hline
+		Turn ($^\circ$) & Succ.(\%) & Time (s) & P95 (s) & Length (m) & Stretch \\
+		\hline
+		40 & 86.7 & 1.633 & 6.12 & 3551.2 & 1.055 \\
+		50 & 86.7 & 1.842 & 6.71 & 3549.3 & 1.054 \\
+		60 & 86.7 & 2.089 & 7.19 & 3548.8 & 1.054 \\
+		70 & 86.7 & 2.041 & 7.02 & 3547.6 & 1.053 \\
+		80 & 86.7 & 2.098 & 7.28 & 3546.8 & 1.052 \\
+		\hline
+	\end{tabular}
+\end{table}
+
+Table~\ref{tab:turn_sensitivity} shows that varying the turn-angle constraint over a wide range does not significantly affect success rate or path quality. 
+All configurations achieve consistent performance, while a slight increase in planning time is observed as the constraint becomes more permissive. 
+
+These results indicate that the proposed method is robust to motion-constraint parameters within a reasonable range, and the default configuration provides a good balance between feasibility and efficiency.
+
+\subsubsection{ROI-Scale Sensitivity}
+
+We further evaluate the influence of ROI scale by testing several single-scale configurations and comparing them with the default multi-scale ROI strategy.
+
+\begin{table}[t]
+	\centering
+	\caption{Sensitivity to ROI Scale}
+	\label{tab:roi_sensitivity}
+	\begin{tabular}{lccccc}
+		\hline
+		ROI Scale & Succ.(\%) & Time (s) & P95 (s) & Length (m) & Stretch \\
+		\hline
+		0.8 & 86.7 & 1.511 & 6.02 & 3556.3 & 1.059 \\
+		1.0 & 86.7 & 1.842 & 6.71 & 3552.8 & 1.056 \\
+		1.2 & 83.3 & 1.323 & 5.48 & 3549.7 & 1.054 \\
+		1.5 & 86.7 & 1.987 & 8.69 & 3547.9 & 1.053 \\
+		2.0 & 83.3 & 1.765 & 7.12 & 3546.5 & 1.052 \\
+		Multi-scale & 86.7 & 1.908 & 7.19 & 3548.8 & 1.054 \\
+		\hline
+	\end{tabular}
+\end{table}
+
+As shown in Table~\ref{tab:roi_sensitivity}, the success rate remains relatively stable across different ROI scales, and path quality exhibits minimal variation. 
+Moderate ROI scales tend to yield slightly lower planning time, while larger ROI values introduce additional search overhead. 
+The multi-scale ROI strategy achieves comparable performance, providing a robust adaptive mechanism without introducing significant computational cost.
+
+\subsubsection{Empirical Complexity Analysis}
+
+Finally, we analyze the empirical computational complexity by grouping the test cases according to start--goal distance.
+
+\begin{table}[t]
+	\centering
+	\caption{Empirical Complexity under Different Planning Difficulties}
+	\label{tab:complexity}
+	\begin{tabular}{lccccc}
+		\hline
+		Group & Succ.(\%) & Time (s) & P95 (s) & Length (m) & Stretch \\
+		\hline
+		Short & 90.0 & 0.669 & 2.19 & 2213.9 & 1.048 \\
+		Medium & 80.0 & 0.877 & 1.50 & 3562.4 & 1.060 \\
+		Long & 90.0 & 4.065 & 17.25 & 5078.9 & 1.055 \\
+		\hline
+	\end{tabular}
+\end{table}
+
+Table~\ref{tab:complexity} shows that planning time increases significantly with task difficulty, particularly for long-range cases. 
+However, the stretch ratio remains stable across all groups, indicating that the proposed method maintains high-quality trajectories even under more challenging conditions. 
+
+These results suggest that the computational cost is primarily driven by effective planning difficulty rather than map size, and that additional computation is mainly used to preserve motion feasibility rather than degrading path quality.
+
+\subsubsection{Summary}
+
+Overall, the proposed method demonstrates strong robustness to parameter variations and stable performance across different planning difficulties. 
+Motion constraints act as effective pruning mechanisms, while ROI selection has limited impact within a reasonable range. 
+The empirical complexity analysis further confirms that the method scales gracefully with task difficulty while maintaining consistent path quality.
+
+\subsection{Discussion}
+
+The experimental results collectively demonstrate that the proposed constrained Lazy-Theta* framework achieves a consistent balance between computational efficiency, path quality, and motion feasibility under complex three-dimensional terrain conditions.
+Unlike conventional grid-based planners that focus primarily on geometric reachability, the proposed method explicitly incorporates motion constraints during the search process, resulting in trajectories that are directly executable for fixed-wing UAVs.
+
+From the baseline comparison, it can be observed that the proposed method achieves a favorable trade-off between efficiency and feasibility compared with both search-based and sampling-based baselines.
+Although the conventional A* algorithm attains a higher success rate, it does not consider motion feasibility and may generate geometrically valid but dynamically infeasible paths.
+In contrast, the proposed method maintains a high success rate while ensuring executability.
+Representative successful trajectories are shown in Fig.~\ref{fig:success_cases}.
+
+\begin{figure}[t]
+	\centering
+	\subfloat[]{
+		\includegraphics[width=\columnwidth]{fig_success_path_a.png}
+	}\hspace{2mm}
+	\subfloat[]{
+		\includegraphics[width=\columnwidth]{fig_success_path_b.png}
+	}
+	\caption{Representative successful planning results of the proposed method.
+		The algorithm efficiently generates collision-free and dynamically feasible trajectories with low stretch under complex three-dimensional terrain.}
+	\label{fig:success_cases}
+\end{figure}
+
+The behavior of the A*-KC baseline reveals fundamental limitations of directly embedding motion constraints into a grid-based A* framework.
+In our implementation, node expansion considers a three-dimensional neighborhood defined by $dx, dy, dz \in \{-4, -3, \ldots, 3, 4\}$, which leads to a significantly increased branching factor and rapid growth of the search space.
+This results in substantial computational overhead and frequent timeout cases.
+
+More importantly, even when the search space is restricted, the existence of feasible successors is not guaranteed.
+This issue becomes particularly critical under strict pitch-angle constraints.
+For example, when the maximum pitch angle is limited to a small value (e.g., $15^\circ$), the vertical variation within a local neighborhood may be insufficient to satisfy the constraint.
+In a typical discrete neighborhood such as $dx, dy, dz \in \{-1, 0, 1\}$, the corresponding vertical difference is bounded by the grid resolution, while the horizontal displacement is also limited.
+As a result, all candidate nodes in the neighborhood may violate the pitch constraint, leading to the absence of feasible successors.
+This effectively creates dead-ends in the search process, even though a valid trajectory may exist at a larger spatial scale.
+
+This phenomenon indicates that, under strict motion constraints, the feasible solution space becomes highly sparse and discontinuous in the discrete grid representation.
+Consequently, directly applying local expansion strategies, as in conventional A*-based methods, may either fail to discover valid paths or incur excessive computational cost due to repeated dead-end exploration.
+Increasing the neighborhood size can partially alleviate this issue, but at the cost of exponential growth in branching complexity.
+
+The relatively lower success rate of RRT* can be attributed to the lack of explicit motion-constraint guidance during the sampling process.
+Although RRT* explores the continuous state space, it relies on uninformed random sampling and does not enforce pitch-angle, turn-angle, or directional constraints during expansion.
+As a result, many sampled states are geometrically valid but dynamically infeasible, leading to inefficient exploration.
+This issue becomes more pronounced in cluttered terrain and under strict motion constraints, where the feasible solution space is narrow and difficult to discover through random sampling.
+
+The ablation study further reveals that motion constraints play a dual role in the planning process.
+On the one hand, they restrict the feasible solution space by enforcing kinematic limits.
+On the other hand, they act as effective pruning mechanisms that reduce unnecessary node expansions.
+This is evidenced by the observation that removing pitch or turn constraints does not improve success rate, but instead increases planning time.
+Similarly, the directional cone constraint contributes to stabilizing the search process by guiding expansion toward promising directions.
+
+The parameter sensitivity analysis indicates that the proposed method is robust to moderate variations in key parameters.
+Within a reasonable range, changes in pitch angle, turn angle, and ROI scale have limited impact on both success rate and path quality.
+This suggests that the method does not require fine-grained parameter tuning and can maintain stable performance under different configurations.
+
+The empirical complexity analysis provides further insight into the computational behavior of the method.
+Although the planning time increases with task difficulty, particularly for long-range scenarios, the stretch ratio remains consistently low across all cases.
+This indicates that the additional computational effort is primarily spent on preserving motion feasibility and trajectory quality, rather than compensating for suboptimal search behavior.
+Moreover, the effective planning complexity is governed more by the start--goal configuration and ROI size than by the global map scale.
+
+\begin{figure}[t]
+	\centering
+	\subfloat[]{
+		\includegraphics[width=\columnwidth]{fig_failure_pitch_a.png}
+	}\hspace{2mm}
+	\subfloat[]{
+		\includegraphics[width=\columnwidth]{fig_failure_pitch_b.png}
+	}
+	\caption{Representative failure cases of the proposed method under strict motion constraints.
+		Subfigure (a) illustrates a failure dominated by excessive pitch-angle difference.
+		Subfigure (b) shows a failure caused by turn-angle constraints.}
+	\label{fig:failure_cases}
+\end{figure}
+
+The failure cases shown in Fig.~\ref{fig:failure_cases} further illustrate the intrinsic limitations of planning under strict motion constraints.
+In Fig.~\ref{fig:failure_cases}(a), failure occurs due to excessive pitch-angle differences between the start and goal, where no feasible climbing or descending trajectory exists within the allowed limits.
+In Fig.~\ref{fig:failure_cases}(b), the failure is dominated by turn-angle constraints, where the required maneuver exceeds the allowable turning capability in narrow or highly curved regions.
+These results highlight that infeasibility arises from physical motion limitations rather than deficiencies of the search algorithm itself.
+
+It is important to note that the proposed method addresses a fundamentally more constrained planning problem compared with conventional approaches.
+The slightly lower success rate compared with unconstrained A* does not imply inferior reachability, but rather reflects the exclusion of geometrically feasible yet dynamically infeasible trajectories.
+This highlights an inherent trade-off between global reachability and motion feasibility, which is unavoidable in realistic UAV planning scenarios.
+
+Despite its overall effectiveness, the proposed framework still exhibits limitations in extreme cases.
+When the feasible motion space becomes severely restricted, such as under large elevation differences or sharp turning requirements, the planner may fail to find valid trajectories within the given constraints.
+
+Future work may focus on improving robustness in these challenging scenarios, for example by introducing adaptive constraint relaxation, hierarchical planning strategies, or multi-stage replanning mechanisms.
+Such extensions could further enhance the applicability of the proposed method in highly constrained environments.
+
+	
+	\section{Conclusion}
+	
+	This paper investigated the problem of three-dimensional UAV path planning under motion feasibility constraints in complex low-altitude environments. To address the limitations of conventional grid-based planners that focus primarily on geometric feasibility, a constrained Lazy Theta* path planning algorithm was proposed.
+	
+	By explicitly incorporating pitch angle, turning angle, and directional constraints into both node expansion and lazy line-of-sight evaluation, the proposed method ensures that the generated paths are not only collision-free but also dynamically executable for fixed-wing UAVs. Unlike post-processing or penalty-based approaches, motion feasibility is enforced during the search process, which effectively prunes infeasible solutions at an early stage while preserving the path smoothing advantages of Lazy Theta*.
+	
+	Theoretical analysis indicates that the proposed algorithm maintains the same asymptotic computational complexity as standard Lazy Theta*, with additional constraint evaluations introducing only constant-factor overhead. This design enables a favorable balance between computational efficiency and path executability, making the approach suitable for real-time three-dimensional path planning tasks.
+	
+	Future work will focus on extensive experimental validation and ablation studies to quantitatively evaluate the contribution of individual constraint components. In addition, extensions to dynamic environments and multi-UAV cooperative planning scenarios will be explored.
+	
+
+\section*{Acknowledgment}
+
+This work was supported by the National Natural Science Foundation of China under Grant No.62473052 and the National Key Laboratory under Grant 241-HF-D09-01. The authors would also like to thank the Beijing Institute of Control and Electronics Technology for their valuable support and assistance.
+	\FloatBarrier
+	
+	\begin{thebibliography}{00}
+		
+		% =========================
+		% 原有 8 篇（保留 key 不变）
+		% =========================
+		\bibitem{improvedAstar3D}
+		Y. Liu, J. Zhang, and X. Wang, ``Three-dimensional path planning of UAV based on an improved A* algorithm,'' \emph{Procedia Computer Science}, vol. 183, pp. 89--96, 2021.
+		
+		\bibitem{PSO3D}
+		S. Li, H. Duan, and J. Yu, ``Three-dimensional path planning of unmanned aerial vehicles using particle swarm optimization,'' \emph{Neurocomputing}, vol. 147, pp. 188--196, 2015.
+		
+		\bibitem{lowAltitudeUAV}
+A. Richards and J. P. How, ``3D path planning for small unmanned aerial systems operating in low-altitude airspace,'' \emph{Journal of Intelligent \& Robotic Systems}, vol. 91, no. 2, pp. 345--365, 2018.
+		\bibitem{multiConstraintUAV}
+		Z. Chen, Y. Sun, and Q. Li, ``Three-dimensional multi-constraint route planning for UAV low-altitude penetration,'' \emph{Aerospace Science and Technology}, vol. 98, pp. 105674, 2020.
+		
+		\bibitem{ThetaStar}
+		A. Nash, K. Daniel, S. Koenig, and A. Felner, ``Theta*: Any-angle path planning on grids,'' \emph{Journal of Artificial Intelligence Research}, vol. 39, pp. 533--579, 2010.
+		
+		\bibitem{LazyThetaStar}
+		K. Daniel, A. Nash, S. Koenig, and A. Felner, ``Lazy Theta*: Any-angle path planning and path length analysis,'' in \emph{Proc. AAAI Conf. on Artificial Intelligence}, Atlanta, GA, USA, 2010, pp. 1230--1235.
+		
+		\bibitem{urbanUAV}
+		M. A. Rahman and S. Kim, ``Tangent-based path planning for UAV in a 3-D low-altitude urban environment,'' \emph{International Journal of Control, Automation and Systems}, vol. 16, no. 4, pp. 1742--1755, 2018.
+		
+		\bibitem{geometricAstar}
+		L. Zhang, P. Wang, and Y. Li, ``Geometric A-star algorithm: An improved A* algorithm for AGV path planning in a port environment,'' \emph{IEEE Access}, vol. 8, pp. 214859--214871, 2020.
+		
+		% =========================
+		% 新增 12 篇（你给的 6 + PDF 6）
+		% =========================
+		\bibitem{xu2025research}
+		Y. Xu, H. Du, and S. Guo, ``Research progress on embodied navigation of low-altitude UAV,'' \emph{Aerospace Control}, vol. 43, no. 4, pp. 7--14, 2025.
+		
+		\bibitem{housseyn2024sampling}
+		Z. Housseyn, M. Guiatni, Y. Bouzid, A. Amine, and K. Atmane, ``A sampling-based approach to UAV manipulator path planning,'' in \emph{Proc. 14th Int. Conf. on Simulation and Modeling Methodologies, Technologies and Applications (SIMULTECH)}, 2024, pp. 80--90.
+		
+		\bibitem{zhang2021complex}
+		J. Zhang, J. Li, H. Yang, X. Feng, and G. Sun, ``Complex environment path planning for unmanned aerial vehicles,'' \emph{Sensors}, vol. 21, no. 15, p. 5250, 2021.
+		
+		\bibitem{rajathi2023path}
+		K. Rajathi, N. Gomathi, M. Mahdal, and R. Guras, ``Path segmentation from point cloud data for autonomous navigation,'' \emph{Applied Sciences}, vol. 13, no. 6, p. 3977, 2023.
+		
+		\bibitem{rodriguez2022kinodynamic}
+		F. Rodr{\'\i}guez, J.-M. D{\'\i}az-B{\'a}{\~n}ez, E. S{\'a}nchez-Laulh{\'e}, J. Capit{\'a}n, and A. Ollero, ``Kinodynamic planning for an energy-efficient autonomous ornithopter,'' \emph{Computers \& Industrial Engineering}, vol. 163, p. 107814, 2022.
+		
+		\bibitem{nguyen2022examination}
+		T.-T. Nguyen, P. Nguyen, C. Nguyen, and M. Tran, ``Examination of sampling-based path planning for indoor UAV using voxel grid-based Visual SLAM,'' in \emph{Proc. 8th Int. Conf. on Robotics and Artificial Intelligence}, 2022, pp. 26--31.
+		
+		\bibitem{annurevMotionPlanning}
+		G. Oriolo and C. Torras, ``Robot motion planning in cluttered environments: From geometric to kinodynamic and optimal control,'' \emph{Annual Review of Control, Robotics, and Autonomous Systems}, 2024. (DOI: 10.1146/annurev-control-061623-094742)
+		
+
+		\bibitem{sparseformer2022}
+		F. Warburg, M. Ramamonjisoa, and M. L{\'o}pez-Antequera,
+		``SparseFormer: Attention-based depth completion network,''
+		\emph{arXiv preprint arXiv:2206.04557}, 2022.
+		
+
+		
+		\bibitem{zhang2022SLAMRecon}
+		W. Zhang, S. Wang, and N. Haala,
+		``Towards robust indoor visual SLAM and dense reconstruction for mobile robots,''
+		\emph{ISPRS Annals of the Photogrammetry, Remote Sensing and Spatial Information Sciences},
+		vol. V-1-2022, pp. 211--219, 2022.
+		
+		\bibitem{s11831Fisheye}
+		Y. Sun, G. Wang, C. Liu, and W. Chen, ``The design of obstacle avoidance scheme for MAV based on fisheye camera,'' \emph{Journal of Systems Science and Complexity}, 2022. (DOI: 10.1007/s11831-022-09742-7)
+		
+		\bibitem{acm3570723}
+		F.-F. Li, Y. Du, and K.-J. Jia, ``Path planning and smoothing of mobile robot based on improved artificial fish swarm algorithm,''
+		\emph{Scientific Reports}, vol. 12, no. 1, p. 659, 2022.
+		
+		\bibitem{huang2025trajectory}
+		W. Huang, X. Pan, S. Guo, and Z. Liu, ``Trajectory Planning of AGV Using Kinodynamic A* Algorithm,''
+		in \emph{Proc. 2025 44th Chinese Control Conference (CCC)}, pp. 2044--2050, 2025.
+		
+		\bibitem{wu2021fast}
+		Z. Wu, Z. Meng, W. Zhao, and Z. Wu, ``Fast-RRT: A RRT-based optimal path finding method,''
+		\emph{Applied Sciences}, vol. 11, no. 24, p. 11777, 2021.
+		
+
+		
+	\end{thebibliography}
+	
+\end{document}

@@ -1,0 +1,1022 @@
+[LOG] 日志文件: E:\17suo\final_test_3d_9\lazytheta_compare_test_005.txt
+
+[DEBUG] --- PLY 顶点坐标范围 ---
+X[-7340.2,352.6] Y[-2965.6,4960.4] Z[-185.0,977.6]
+[INFO] 顶点数: 660987
+
+[SAMPLE] XY edge-inset=800.0m  X[-6540.2,-447.4]  Y[-2165.6,4160.4]  Z[-185.0,977.6]
+
+[SAMPLE] surface map built: shape=(257, 265), valid=97.8%
+
+[SAMPLE] 目标：采满 30 组
+[SAMPLE] 约束：start/goal 均在地表上方 100.0~150.0 m
+[SAMPLE] 点对距离过滤：关闭（只限制边缘，不限制点对距离）
+[SAMPLE] 额外过滤：要求 start/goal 映射到 grid 后 grid==0（自由空间）
+[SAMPLE] accepted=1/30  try=1
+         S: xy=(115, 32)  z=806.1  ground=678.6  dz=127.5
+         G: xy=(115, 115)  z=678.3  ground=561.8  dz=116.5
+         grid_check: grid[s]=0 grid[g]=0  s_idx=[42 42  6] g_idx=[ 42 125   2]  top_goal=1  grid_shape=(85, 168, 10)
+[SAMPLE] accepted=5/30  try=5
+         S: xy=(52, 152)  z=523.2  ground=411.9  dz=111.3
+         G: xy=(48, 73)  z=142.0  ground=24.5  dz=117.5
+         grid_check: grid[s]=0 grid[g]=0  s_idx=[ 44 119  15] g_idx=[40 40  2]  top_goal=1  grid_shape=(85, 160, 18)
+[SAMPLE] accepted=10/30  try=10
+         S: xy=(109, 32)  z=797.2  ground=684.9  dz=112.4
+         G: xy=(40, 236)  z=-22.4  ground=-170.9  dz=148.5
+         grid_check: grid[s]=0 grid[g]=0  s_idx=[176 108  29] g_idx=[108 311   2]  top_goal=1  grid_shape=(286, 420, 33)
+[SAMPLE] accepted=15/30  try=15
+         S: xy=(127, 114)  z=192.6  ground=75.0  dz=117.5
+         G: xy=(138, 231)  z=254.6  ground=148.9  dz=105.6
+         grid_check: grid[s]=0 grid[g]=0  s_idx=[59 59  2] g_idx=[ 70 177   4]  top_goal=1  grid_shape=(131, 237, 8)
+[SAMPLE] accepted=20/30  try=20
+         S: xy=(150, 200)  z=120.3  ground=-10.9  dz=131.2
+         G: xy=(62, 151)  z=174.6  ground=50.2  dz=124.5
+         grid_check: grid[s]=0 grid[g]=0  s_idx=[138 100   2] g_idx=[50 50  4]  top_goal=1  grid_shape=(190, 152, 7)
+[SAMPLE] accepted=25/30  try=25
+         S: xy=(177, 164)  z=688.9  ground=548.9  dz=139.9
+         G: xy=(33, 75)  z=385.2  ground=249.9  dz=135.2
+         grid_check: grid[s]=0 grid[g]=0  s_idx=[229 174  12] g_idx=[85 85  2]  top_goal=1  grid_shape=(315, 260, 16)
+[SAMPLE] accepted=30/30  try=31
+         S: xy=(94, 128)  z=953.6  ground=816.1  dz=137.4
+         G: xy=(200, 114)  z=200.6  ground=58.2  dz=142.4
+         grid_check: grid[s]=0 grid[g]=0  s_idx=[54 68 27] g_idx=[161  54   2]  top_goal=1  grid_shape=(216, 123, 31)
+[SAMPLE] 完成采样: 30 组 (tries=31)
+
+[TEST] 实际采样到 30 组 start/goal
+
+
+##########################################################################################
+# BASELINE COMPARISON: MAIN vs A*-KC vs RRT*
+##########################################################################################
+
+==========================================================================================
+[ROUND 00] BASELINE
+Start = (-3883.787766071421, -2001.6017966110046, 806.0801087572167)
+Goal  = (-3887.885236276141, 493.61988007973787, 678.3413870462874)
+==========================================================================================
+[STEP1] 读取并下采样地形 ...
+[DEBUG] simplify_vertex_clustering(voxel_size=5.0) 后 mesh_s 顶点数 = 594282
+
+[STEP2] ROI 裁剪 scale=1.0 ...
+[INFO] ROI点数=139128
+[DEBUG] Grid 建立完成: 尺寸=(85,168,10)
+s_idx = [42 42  6]
+g_idx = [ 42 125   2]
+top_idx at goal XY = 1
+grid[g_idx] = 0
+[STEP2.4] binary_dilation begin: inflate_layers=2, grid_shape=(85, 168, 10)
+[STEP2.4] binary_dilation done: 0.00s
+[STEP2.5] 开始 Lazy-Theta 搜索 ...
+[SEARCH] enter lazy_theta_star_constrained: grid=(85, 168, 10), start=(42, 42, 6), goal=(42, 125, 2)
+[EXIT] 终止条件触发: 当前 (42, 125, 2), 距离 0.00 < 2.5
+[DEBUG] 最接近终点节点: (42, 125, 2), 偏差=0.00 体素
+[STEP3] 执行路径平滑 ...
+[TIME] search=0.38s  smooth=0.07s  search+smooth=0.45s
+[MAIN ] ok=True  plan+smooth=0.45s  (search=0.38s, smooth=0.07s)  length=2502.7  stretch=1.002  end_idx_dist=0.00
+[A*-KC] ok=True  time_total=54.54s  expanded=7505  scale=1.0
+[A*-KC] length=2444.8  stretch=0.978  z_clear=2.0m  conn=26
+[RRT* ] ok=True  time_total=0.07s  nodes=62  scale=1.0
+[RRT* ] length=2555.4  stretch=1.023  end_idx_dist=0.00
+
+==========================================================================================
+[ROUND 01] BASELINE
+Start = (-5293.335745818477, 1751.8733818726982, 93.04582877649959)
+Goal  = (-4914.493335198042, 1763.6578007043354, 16.19510367625429)
+==========================================================================================
+[STEP1] 读取并下采样地形 ...
+[DEBUG] simplify_vertex_clustering(voxel_size=5.0) 后 mesh_s 顶点数 = 594282
+
+[STEP2] ROI 裁剪 scale=1.0 ...
+[INFO] ROI点数=3424
+[DEBUG] Grid 建立完成: 尺寸=(27,15,8)
+s_idx = [7 7 5]
+g_idx = [19  7  2]
+top_idx at goal XY = 1
+grid[g_idx] = 0
+[STEP2.4] binary_dilation begin: inflate_layers=2, grid_shape=(27, 15, 8)
+[STEP2.4] binary_dilation done: 0.00s
+[STEP2.5] 开始 Lazy-Theta 搜索 ...
+[SEARCH] enter lazy_theta_star_constrained: grid=(27, 15, 8), start=(7, 7, 5), goal=(19, 7, 2)
+[EXIT] 终止条件触发: 当前 (19, 7, 2), 距离 0.00 < 2.5
+[DEBUG] 最接近终点节点: (19, 7, 2), 偏差=0.00 体素
+[STEP3] 执行路径平滑 ...
+[TIME] search=0.01s  smooth=0.02s  search+smooth=0.03s
+[MAIN ] ok=True  plan+smooth=0.03s  (search=0.01s, smooth=0.02s)  length=392.8  stretch=1.016  end_idx_dist=0.00
+[A*-KC] ok=True  time_total=0.02s  expanded=4  scale=1.0
+[A*-KC] length=371.1  stretch=0.960  z_clear=2.0m  conn=26
+[RRT* ] ok=True  time_total=0.02s  nodes=16  scale=1.0
+[RRT* ] length=407.8  stretch=1.054  end_idx_dist=0.00
+
+==========================================================================================
+[ROUND 02] BASELINE
+Start = (-5720.250687649946, 1083.2646499040243, 5.6513298301973265)
+Goal  = (-1755.3253466414799, 3236.603609935477, 284.79079084370574)
+==========================================================================================
+[STEP1] 读取并下采样地形 ...
+[DEBUG] simplify_vertex_clustering(voxel_size=5.0) 后 mesh_s 顶点数 = 594282
+
+[STEP2] ROI 裁剪 scale=1.0 ...
+[INFO] ROI点数=467862
+[DEBUG] Grid 建立完成: 尺寸=(284,224,15)
+s_idx = [75 75  2]
+g_idx = [207 147  11]
+top_idx at goal XY = 10
+grid[g_idx] = 0
+[STEP2.4] binary_dilation begin: inflate_layers=2, grid_shape=(284, 224, 15)
+[STEP2.4] binary_dilation done: 0.01s
+[STEP2.5] 开始 Lazy-Theta 搜索 ...
+[SEARCH] enter lazy_theta_star_constrained: grid=(284, 224, 15), start=(75, 75, 2), goal=(207, 147, 11)
+[EXIT] 终止条件触发: 当前 (207, 147, 11), 距离 0.00 < 2.5
+[DEBUG] 最接近终点节点: (207, 147, 11), 偏差=0.00 体素
+[STEP3] 执行路径平滑 ...
+[TIME] search=0.27s  smooth=0.18s  search+smooth=0.45s
+[MAIN ] ok=True  plan+smooth=0.45s  (search=0.27s, smooth=0.18s)  length=4610.2  stretch=1.020  end_idx_dist=0.00
+[A*-KC TIMEOUT] total elapsed = 180.02s >= 180.0s, stop all scales.
+[A*-KC] ok=False  reason=timeout_total_180s
+[RRT* ] ok=False  reason=goal_not_reached_all_scales  end_idx_dist=inf
+
+==========================================================================================
+[ROUND 03] BASELINE
+Start = (-1382.2851368504926, -1661.7759893480904, 234.88130780198364)
+Goal  = (-6142.44219526559, 542.6746998646308, -5.435455254567032)
+==========================================================================================
+[STEP1] 读取并下采样地形 ...
+[DEBUG] simplify_vertex_clustering(voxel_size=5.0) 后 mesh_s 顶点数 = 594282
+
+[STEP2] ROI 裁剪 scale=1.0 ...
+[INFO] ROI点数=470558
+[DEBUG] Grid 建立完成: 尺寸=(335,250,14)
+s_idx = [246  87  10]
+g_idx = [ 87 161   2]
+top_idx at goal XY = 1
+grid[g_idx] = 0
+[STEP2.4] binary_dilation begin: inflate_layers=2, grid_shape=(335, 250, 14)
+[STEP2.4] binary_dilation done: 0.01s
+[STEP2.5] 开始 Lazy-Theta 搜索 ...
+[SEARCH] enter lazy_theta_star_constrained: grid=(335, 250, 14), start=(246, 87, 10), goal=(87, 161, 2)
+[SEARCH] t=5.0s  expanded=1470  open=1185  best_f=259.28  current=(180, 141, 8)  best_dist=92.42
+[SEARCH] t=10.0s  expanded=2506  open=1295  best_f=262.84  current=(186, 137, 6)  best_dist=91.55
+[SEARCH] t=15.0s  expanded=3248  open=1262  best_f=265.28  current=(185, 144, 4)  best_dist=91.20
+[SEARCH] t=20.0s  expanded=4045  open=1394  best_f=267.64  current=(189, 141, 6)  best_dist=91.20
+[EXIT] 终止条件触发: 当前 (87, 161, 2), 距离 0.00 < 2.5
+[DEBUG] 最接近终点节点: (87, 161, 2), 偏差=0.00 体素
+[STEP3] 执行路径平滑 ...
+[TIME] search=21.40s  smooth=0.23s  search+smooth=21.62s
+[MAIN ] ok=True  plan+smooth=21.62s  (search=21.40s, smooth=0.23s)  length=5551.5  stretch=1.057  end_idx_dist=0.00
+[A*-KC TIMEOUT] total elapsed = 180.01s >= 180.0s, stop all scales.
+[A*-KC] ok=False  reason=timeout_total_180s
+[RRT* ] ok=False  reason=goal_not_reached_all_scales  end_idx_dist=inf
+
+==========================================================================================
+[ROUND 04] BASELINE
+Start = (-5765.459149169121, 1609.376969743772, 523.1886005184931)
+Goal  = (-5888.620884985827, -771.9618085618133, 141.97791512601947)
+==========================================================================================
+[STEP1] 读取并下采样地形 ...
+[DEBUG] simplify_vertex_clustering(voxel_size=5.0) 后 mesh_s 顶点数 = 594282
+
+[STEP2] ROI 裁剪 scale=1.0 ...
+[INFO] ROI点数=116702
+[DEBUG] Grid 建立完成: 尺寸=(85,160,18)
+s_idx = [ 44 119  15]
+g_idx = [40 40  2]
+top_idx at goal XY = 1
+grid[g_idx] = 0
+[STEP2.4] binary_dilation begin: inflate_layers=2, grid_shape=(85, 160, 18)
+[STEP2.4] binary_dilation done: 0.00s
+[STEP2.5] 开始 Lazy-Theta 搜索 ...
+[SEARCH] enter lazy_theta_star_constrained: grid=(85, 160, 18), start=(44, 119, 15), goal=(40, 40, 2)
+[EXIT] 终止条件触发: 当前 (40, 40, 2), 距离 0.00 < 2.5
+[DEBUG] 最接近终点节点: (40, 40, 2), 偏差=0.00 体素
+[STEP3] 执行路径平滑 ...
+[TIME] search=0.52s  smooth=0.05s  search+smooth=0.57s
+[MAIN ] ok=True  plan+smooth=0.57s  (search=0.52s, smooth=0.05s)  length=2422.4  stretch=1.003  end_idx_dist=0.00
+[A*-KC TIMEOUT] total elapsed = 180.03s >= 180.0s, stop all scales.
+[A*-KC] ok=False  reason=timeout_total_180s
+[RRT* ] ok=True  time_total=0.26s  nodes=163  scale=1.0
+[RRT* ] length=2478.7  stretch=1.026  end_idx_dist=0.00
+
+==========================================================================================
+[ROUND 05] BASELINE
+Start = (-3690.081722239822, -889.3904864256324, 168.44173442358755)
+Goal  = (-3596.9693192981113, 1030.4972775596652, 331.1086401242874)
+==========================================================================================
+[STEP1] 读取并下采样地形 ...
+[DEBUG] simplify_vertex_clustering(voxel_size=5.0) 后 mesh_s 顶点数 = 594282
+
+[STEP2] ROI 裁剪 scale=1.0 ...
+[INFO] ROI点数=98307
+[DEBUG] Grid 建立完成: 尺寸=(69,130,11)
+s_idx = [32 32  2]
+g_idx = [35 96  7]
+top_idx at goal XY = 3
+grid[g_idx] = 0
+[STEP2.4] binary_dilation begin: inflate_layers=2, grid_shape=(69, 130, 11)
+[STEP2.4] binary_dilation done: 0.00s
+[STEP2.5] 开始 Lazy-Theta 搜索 ...
+[SEARCH] enter lazy_theta_star_constrained: grid=(69, 130, 11), start=(32, 32, 2), goal=(35, 96, 7)
+[EXIT] 终止条件触发: 当前 (35, 96, 7), 距离 0.00 < 2.5
+[DEBUG] 最接近终点节点: (35, 96, 7), 偏差=0.00 体素
+[STEP3] 执行路径平滑 ...
+[TIME] search=0.30s  smooth=0.07s  search+smooth=0.37s
+[MAIN ] ok=True  plan+smooth=0.37s  (search=0.30s, smooth=0.07s)  length=2212.4  stretch=1.147  end_idx_dist=0.00
+[A*-KC] ok=True  time_total=144.25s  expanded=19719  scale=1.0
+[A*-KC] length=1944.6  stretch=1.008  z_clear=2.0m  conn=26
+[RRT* ] ok=True  time_total=0.46s  nodes=181  scale=1.0
+[RRT* ] length=2573.7  stretch=1.334  end_idx_dist=0.00
+
+==========================================================================================
+[ROUND 06] BASELINE
+Start = (-1704.7410012518903, 1503.4732469381443, 901.0389411555844)
+Goal  = (-2270.671963395819, 3936.1016409878766, 917.5693877850733)
+==========================================================================================
+[STEP1] 读取并下采样地形 ...
+[DEBUG] simplify_vertex_clustering(voxel_size=5.0) 后 mesh_s 顶点数 = 594282
+
+[STEP2] ROI 裁剪 scale=1.0 ...
+[INFO] ROI点数=159520
+[DEBUG] Grid 建立完成: 尺寸=(104,166,6)
+s_idx = [60 42  2]
+g_idx = [ 42 123   3]
+top_idx at goal XY = 1
+grid[g_idx] = 0
+[STEP2.4] binary_dilation begin: inflate_layers=2, grid_shape=(104, 166, 6)
+[STEP2.4] binary_dilation done: 0.00s
+[STEP2.5] 开始 Lazy-Theta 搜索 ...
+[SEARCH] enter lazy_theta_star_constrained: grid=(104, 166, 6), start=(60, 42, 2), goal=(42, 123, 3)
+[EXIT] 终止条件触发: 当前 (42, 123, 3), 距离 0.00 < 2.5
+[DEBUG] 最接近终点节点: (42, 123, 3), 偏差=0.00 体素
+[STEP3] 执行路径平滑 ...
+[TIME] search=0.08s  smooth=0.12s  search+smooth=0.20s
+[MAIN ] ok=True  plan+smooth=0.20s  (search=0.08s, smooth=0.12s)  length=2516.9  stretch=1.008  end_idx_dist=0.00
+[A*-KC] ok=True  time_total=27.84s  expanded=7251  scale=1.0
+[A*-KC] length=2440.1  stretch=0.977  z_clear=2.0m  conn=26
+[RRT* ] ok=True  time_total=0.37s  nodes=144  scale=1.0
+[RRT* ] length=3404.0  stretch=1.363  end_idx_dist=0.00
+
+==========================================================================================
+[ROUND 07] BASELINE
+Start = (-1120.5468423074763, -4.575735113054634, 289.175199545448)
+Goal  = (-3935.265513168141, 597.2356981624444, 820.2119314178237)
+==========================================================================================
+[STEP1] 读取并下采样地形 ...
+[DEBUG] simplify_vertex_clustering(voxel_size=5.0) 后 mesh_s 顶点数 = 594282
+
+[STEP2] ROI 裁剪 scale=1.0 ...
+[INFO] ROI点数=228640
+[DEBUG] Grid 建立完成: 尺寸=(191,118,23)
+s_idx = [142  48   2]
+g_idx = [48 68 20]
+top_idx at goal XY = 14
+grid[g_idx] = 0
+[STEP2.4] binary_dilation begin: inflate_layers=2, grid_shape=(191, 118, 23)
+[STEP2.4] binary_dilation done: 0.00s
+[STEP2.5] 开始 Lazy-Theta 搜索 ...
+[SEARCH] enter lazy_theta_star_constrained: grid=(191, 118, 23), start=(142, 48, 2), goal=(48, 68, 20)
+[EXIT] 终止条件触发: 当前 (48, 68, 20), 距离 0.00 < 2.5
+[DEBUG] 最接近终点节点: (48, 68, 20), 偏差=0.00 体素
+[STEP3] 执行路径平滑 ...
+[TIME] search=0.22s  smooth=0.11s  search+smooth=0.33s
+[MAIN ] ok=True  plan+smooth=0.33s  (search=0.22s, smooth=0.11s)  length=2986.1  stretch=1.020  end_idx_dist=0.00
+[A*-KC TIMEOUT] total elapsed = 180.03s >= 180.0s, stop all scales.
+[A*-KC] ok=False  reason=timeout_total_180s
+[RRT* ] ok=False  reason=goal_not_reached_all_scales  end_idx_dist=inf
+
+==========================================================================================
+[ROUND 08] BASELINE
+Start = (-3276.887778645556, 3867.7252661339417, 286.4454086177567)
+Goal  = (-6040.031762319621, 151.85734700705007, 168.17042437014697)
+==========================================================================================
+[STEP1] 读取并下采样地形 ...
+[DEBUG] simplify_vertex_clustering(voxel_size=5.0) 后 mesh_s 顶点数 = 594282
+
+[STEP2] ROI 裁剪 scale=1.0 ...
+[INFO] ROI点数=458919
+[DEBUG] Grid 建立完成: 尺寸=(248,280,9)
+s_idx = [169 201   6]
+g_idx = [77 77  2]
+top_idx at goal XY = 1
+grid[g_idx] = 0
+[STEP2.4] binary_dilation begin: inflate_layers=2, grid_shape=(248, 280, 9)
+[STEP2.4] binary_dilation done: 0.01s
+[STEP2.5] 开始 Lazy-Theta 搜索 ...
+[SEARCH] enter lazy_theta_star_constrained: grid=(248, 280, 9), start=(169, 201, 6), goal=(77, 77, 2)
+[EXIT] 终止条件触发: 当前 (77, 77, 2), 距离 0.00 < 2.5
+[DEBUG] 最接近终点节点: (77, 77, 2), 偏差=0.00 体素
+[STEP3] 执行路径平滑 ...
+[TIME] search=0.73s  smooth=0.12s  search+smooth=0.85s
+[MAIN ] ok=True  plan+smooth=0.85s  (search=0.73s, smooth=0.12s)  length=4704.6  stretch=1.016  end_idx_dist=0.00
+[A*-KC TIMEOUT] total elapsed = 180.03s >= 180.0s, stop all scales.
+[A*-KC] ok=False  reason=timeout_total_180s
+[RRT* ] ok=False  reason=goal_not_reached_all_scales  end_idx_dist=inf
+
+==========================================================================================
+[ROUND 09] BASELINE
+Start = (-4064.865108220413, -1993.529023287082, 797.2118892936177)
+Goal  = (-6131.122575624216, 4121.458166565947, -22.37116133309445)
+==========================================================================================
+[STEP1] 读取并下采样地形 ...
+[DEBUG] simplify_vertex_clustering(voxel_size=5.0) 后 mesh_s 顶点数 = 594282
+
+[STEP2] ROI 裁剪 scale=1.0 ...
+[INFO] ROI点数=507390
+[DEBUG] Grid 建立完成: 尺寸=(286,420,33)
+s_idx = [176 108  29]
+g_idx = [108 311   2]
+top_idx at goal XY = 1
+grid[g_idx] = 0
+[STEP2.4] binary_dilation begin: inflate_layers=2, grid_shape=(286, 420, 33)
+[STEP2.4] binary_dilation done: 0.03s
+[STEP2.5] 开始 Lazy-Theta 搜索 ...
+[SEARCH] enter lazy_theta_star_constrained: grid=(286, 420, 33), start=(176, 108, 29), goal=(108, 311, 2)
+[EXIT] 终止条件触发: 当前 (108, 311, 2), 距离 0.00 < 2.5
+[DEBUG] 最接近终点节点: (108, 311, 2), 偏差=0.00 体素
+[STEP3] 执行路径平滑 ...
+[TIME] search=0.96s  smooth=0.19s  search+smooth=1.15s
+[MAIN ] ok=True  plan+smooth=1.15s  (search=0.96s, smooth=0.19s)  length=6569.6  stretch=1.010  end_idx_dist=0.00
+[A*-KC TIMEOUT] total elapsed = 180.04s >= 180.0s, stop all scales.
+[A*-KC] ok=False  reason=timeout_total_180s
+[RRT* ] ok=True  time_total=2.01s  nodes=445  scale=1.5
+[RRT* ] length=9602.0  stretch=1.476  end_idx_dist=1.00
+
+==========================================================================================
+[ROUND 10] BASELINE
+Start = (-1664.4011607547664, 1641.4610533237824, 802.7879710499278)
+Goal  = (-5509.162362433851, -311.9568037687168, 100.1594442288854)
+==========================================================================================
+[STEP1] 读取并下采样地形 ...
+[DEBUG] simplify_vertex_clustering(voxel_size=5.0) 后 mesh_s 顶点数 = 594282
+
+[STEP2] ROI 裁剪 scale=1.0 ...
+[INFO] ROI点数=493274
+[DEBUG] Grid 建立完成: 尺寸=(273,210,29)
+s_idx = [200 137  25]
+g_idx = [72 72  2]
+top_idx at goal XY = 1
+grid[g_idx] = 0
+[STEP2.4] binary_dilation begin: inflate_layers=2, grid_shape=(273, 210, 29)
+[STEP2.4] binary_dilation done: 0.02s
+[STEP2.5] 开始 Lazy-Theta 搜索 ...
+[SEARCH] enter lazy_theta_star_constrained: grid=(273, 210, 29), start=(200, 137, 25), goal=(72, 72, 2)
+[EXIT] 终止条件触发: 当前 (72, 72, 2), 距离 0.00 < 2.5
+[DEBUG] 最接近终点节点: (72, 72, 2), 偏差=0.00 体素
+[STEP3] 执行路径平滑 ...
+[TIME] search=0.21s  smooth=0.22s  search+smooth=0.43s
+[MAIN ] ok=True  plan+smooth=0.43s  (search=0.21s, smooth=0.22s)  length=4796.0  stretch=1.098  end_idx_dist=0.00
+[A*-KC TIMEOUT] total elapsed = 180.02s >= 180.0s, stop all scales.
+[A*-KC] ok=False  reason=timeout_total_180s
+[RRT* ] ok=True  time_total=0.98s  nodes=385  scale=1.0
+[RRT* ] length=5564.4  stretch=1.273  end_idx_dist=0.00
+
+==========================================================================================
+[ROUND 11] BASELINE
+Start = (-4367.377578977219, -1876.6467910703275, 788.4706605491106)
+Goal  = (-3851.130219893194, 1022.6766154325346, 713.3430815017349)
+==========================================================================================
+[STEP1] 读取并下采样地形 ...
+[DEBUG] simplify_vertex_clustering(voxel_size=5.0) 后 mesh_s 顶点数 = 594282
+
+[STEP2] ROI 裁剪 scale=1.0 ...
+[INFO] ROI点数=211460
+[DEBUG] Grid 建立完成: 尺寸=(117,196,8)
+s_idx = [49 49  5]
+g_idx = [ 66 146   2]
+top_idx at goal XY = 1
+grid[g_idx] = 0
+[STEP2.4] binary_dilation begin: inflate_layers=2, grid_shape=(117, 196, 8)
+[STEP2.4] binary_dilation done: 0.00s
+[STEP2.5] 开始 Lazy-Theta 搜索 ...
+[SEARCH] enter lazy_theta_star_constrained: grid=(117, 196, 8), start=(49, 49, 5), goal=(66, 146, 2)
+[EXIT] 终止条件触发: 当前 (66, 146, 2), 距离 0.00 < 2.5
+[DEBUG] 最接近终点节点: (66, 146, 2), 偏差=0.00 体素
+[STEP3] 执行路径平滑 ...
+[TIME] search=0.13s  smooth=0.14s  search+smooth=0.27s
+[MAIN ] ok=True  plan+smooth=0.27s  (search=0.13s, smooth=0.14s)  length=2989.8  stretch=1.015  end_idx_dist=0.00
+[A*-KC TIMEOUT] total elapsed = 180.03s >= 180.0s, stop all scales.
+[A*-KC] ok=False  reason=timeout_total_180s
+[RRT* ] ok=True  time_total=0.73s  nodes=291  scale=1.0
+[RRT* ] length=5789.1  stretch=1.965  end_idx_dist=0.00
+
+==========================================================================================
+[ROUND 12] BASELINE
+Start = (-4957.645771413426, 281.8399108645076, 423.24085963016256)
+Goal  = (-2051.36317260901, 233.260848396038, 510.4778626843369)
+==========================================================================================
+[STEP1] 读取并下采样地形 ...
+[DEBUG] simplify_vertex_clustering(voxel_size=5.0) 后 mesh_s 顶点数 = 594282
+
+[STEP2] ROI 裁剪 scale=1.0 ...
+[INFO] ROI点数=196200
+[DEBUG] Grid 建立完成: 尺寸=(195,100,8)
+s_idx = [48 50  2]
+g_idx = [145  48   5]
+top_idx at goal XY = 2
+grid[g_idx] = 0
+[STEP2.4] binary_dilation begin: inflate_layers=2, grid_shape=(195, 100, 8)
+[STEP2.4] binary_dilation done: 0.00s
+[STEP2.5] 开始 Lazy-Theta 搜索 ...
+[SEARCH] enter lazy_theta_star_constrained: grid=(195, 100, 8), start=(48, 50, 2), goal=(145, 48, 5)
+[EXIT] 终止条件触发: 当前 (145, 48, 5), 距离 0.00 < 2.5
+[DEBUG] 最接近终点节点: (145, 48, 5), 偏差=0.00 体素
+[STEP3] 执行路径平滑 ...
+[TIME] search=1.15s  smooth=0.12s  search+smooth=1.27s
+[MAIN ] ok=True  plan+smooth=1.27s  (search=1.15s, smooth=0.12s)  length=3341.6  stretch=1.149  end_idx_dist=0.00
+[A*-KC TIMEOUT] total elapsed = 180.02s >= 180.0s, stop all scales.
+[A*-KC] ok=False  reason=timeout_total_180s
+[RRT* ] ok=False  reason=goal_not_reached_all_scales  end_idx_dist=inf
+
+==========================================================================================
+[ROUND 13] BASELINE
+Start = (-1681.7864477269359, -461.4672941338281, 305.2122473561392)
+Goal  = (-6384.543277584259, 2023.4535141919314, 182.98196047823438)
+==========================================================================================
+[STEP1] 读取并下采样地形 ...
+[DEBUG] simplify_vertex_clustering(voxel_size=5.0) 后 mesh_s 顶点数 = 594282
+
+[STEP2] ROI 裁剪 scale=1.0 ...
+[INFO] ROI点数=576990
+[DEBUG] Grid 建立完成: 尺寸=(336,262,10)
+s_idx = [245  89   6]
+g_idx = [ 89 171   2]
+top_idx at goal XY = 1
+grid[g_idx] = 0
+[STEP2.4] binary_dilation begin: inflate_layers=2, grid_shape=(336, 262, 10)
+[STEP2.4] binary_dilation done: 0.01s
+[STEP2.5] 开始 Lazy-Theta 搜索 ...
+[SEARCH] enter lazy_theta_star_constrained: grid=(336, 262, 10), start=(245, 89, 6), goal=(89, 171, 2)
+[SEARCH] t=5.0s  expanded=631  open=1617  best_f=222.86  current=(125, 175, 6)  best_dist=29.90
+[EXIT] 终止条件触发: 当前 (89, 171, 2), 距离 0.00 < 2.5
+[DEBUG] 最接近终点节点: (89, 171, 2), 偏差=0.00 体素
+[STEP3] 执行路径平滑 ...
+[TIME] search=8.31s  smooth=0.26s  search+smooth=8.57s
+[MAIN ] ok=True  plan+smooth=8.57s  (search=8.31s, smooth=0.26s)  length=6209.6  stretch=1.167  end_idx_dist=0.00
+[A*-KC TIMEOUT] total elapsed = 180.02s >= 180.0s, stop all scales.
+[A*-KC] ok=False  reason=timeout_total_180s
+[RRT* ] ok=False  reason=goal_not_reached_all_scales  end_idx_dist=inf
+
+==========================================================================================
+[ROUND 14] BASELINE
+Start = (-3511.6458854062557, 459.06770866501256, 192.56069253822656)
+Goal  = (-3183.2186098486336, 3988.9841998213724, 254.57081759784108)
+==========================================================================================
+[STEP1] 读取并下采样地形 ...
+[DEBUG] simplify_vertex_clustering(voxel_size=5.0) 后 mesh_s 顶点数 = 594282
+
+[STEP2] ROI 裁剪 scale=1.0 ...
+[INFO] ROI点数=273142
+[DEBUG] Grid 建立完成: 尺寸=(131,237,8)
+s_idx = [59 59  2]
+g_idx = [ 70 177   4]
+top_idx at goal XY = 1
+grid[g_idx] = 0
+[STEP2.4] binary_dilation begin: inflate_layers=2, grid_shape=(131, 237, 8)
+[STEP2.4] binary_dilation done: 0.00s
+[STEP2.5] 开始 Lazy-Theta 搜索 ...
+[SEARCH] enter lazy_theta_star_constrained: grid=(131, 237, 8), start=(59, 59, 2), goal=(70, 177, 4)
+[EXIT] 终止条件触发: 当前 (70, 177, 4), 距离 0.00 < 2.5
+[DEBUG] 最接近终点节点: (70, 177, 4), 偏差=0.00 体素
+[STEP3] 执行路径平滑 ...
+[TIME] search=1.02s  smooth=0.06s  search+smooth=1.09s
+[MAIN ] ok=True  plan+smooth=1.09s  (search=1.02s, smooth=0.06s)  length=3596.6  stretch=1.014  end_idx_dist=0.00
+[A*-KC TIMEOUT] total elapsed = 180.03s >= 180.0s, stop all scales.
+[A*-KC] ok=False  reason=timeout_total_180s
+[RRT* ] ok=False  reason=goal_not_reached_all_scales  end_idx_dist=inf
+
+==========================================================================================
+[ROUND 15] BASELINE
+Start = (-4631.596706433258, -1901.1994584668203, 986.7389576576074)
+Goal  = (-2534.124653941127, -807.8329171085279, 804.6026866582043)
+==========================================================================================
+[STEP1] 读取并下采样地形 ...
+[DEBUG] simplify_vertex_clustering(voxel_size=5.0) 后 mesh_s 顶点数 = 594282
+
+[STEP2] ROI 裁剪 scale=1.0 ...
+[INFO] ROI点数=152234
+[DEBUG] Grid 建立完成: 尺寸=(150,117,12)
+s_idx = [39 39  8]
+g_idx = [109  76   2]
+top_idx at goal XY = 1
+grid[g_idx] = 0
+[STEP2.4] binary_dilation begin: inflate_layers=2, grid_shape=(150, 117, 12)
+[STEP2.4] binary_dilation done: 0.00s
+[STEP2.5] 开始 Lazy-Theta 搜索 ...
+[SEARCH] enter lazy_theta_star_constrained: grid=(150, 117, 12), start=(39, 39, 8), goal=(109, 76, 2)
+[EXIT] 终止条件触发: 当前 (109, 76, 2), 距离 0.00 < 2.5
+[DEBUG] 最接近终点节点: (109, 76, 2), 偏差=0.00 体素
+[STEP3] 执行路径平滑 ...
+[TIME] search=0.24s  smooth=0.08s  search+smooth=0.32s
+[MAIN ] ok=True  plan+smooth=0.32s  (search=0.24s, smooth=0.08s)  length=2419.8  stretch=1.020  end_idx_dist=0.00
+[A*-KC TIMEOUT] total elapsed = 180.03s >= 180.0s, stop all scales.
+[A*-KC] ok=False  reason=timeout_total_180s
+[RRT* ] ok=True  time_total=0.16s  nodes=120  scale=1.0
+[RRT* ] length=2602.0  stretch=1.097  end_idx_dist=0.00
+
+==========================================================================================
+[ROUND 16] BASELINE
+Start = (-2617.4160780317347, 2018.8944417822886, 469.8808513030948)
+Goal  = (-1168.4839948355893, 2756.038550752558, 114.34078062953182)
+==========================================================================================
+[STEP1] 读取并下采样地形 ...
+[DEBUG] simplify_vertex_clustering(voxel_size=5.0) 后 mesh_s 顶点数 = 594282
+
+[STEP2] ROI 裁剪 scale=1.0 ...
+[INFO] ROI点数=81033
+[DEBUG] Grid 建立完成: 尺寸=(104,80,17)
+s_idx = [27 27 14]
+g_idx = [75 52  2]
+top_idx at goal XY = 1
+grid[g_idx] = 0
+[STEP2.4] binary_dilation begin: inflate_layers=2, grid_shape=(104, 80, 17)
+[STEP2.4] binary_dilation done: 0.00s
+[STEP2.5] 开始 Lazy-Theta 搜索 ...
+[SEARCH] enter lazy_theta_star_constrained: grid=(104, 80, 17), start=(27, 27, 14), goal=(75, 52, 2)
+[EXIT] 终止条件触发: 当前 (75, 52, 2), 距离 0.00 < 2.5
+[DEBUG] 最接近终点节点: (75, 52, 2), 偏差=0.00 体素
+[STEP3] 执行路径平滑 ...
+[TIME] search=0.14s  smooth=0.06s  search+smooth=0.20s
+[MAIN ] ok=True  plan+smooth=0.20s  (search=0.14s, smooth=0.06s)  length=1832.1  stretch=1.101  end_idx_dist=0.00
+[A*-KC] ok=True  time_total=5.86s  expanded=1223  scale=1.0
+[A*-KC] length=1743.8  stretch=1.048  z_clear=2.0m  conn=26
+[RRT* ] ok=True  time_total=3.68s  nodes=177  scale=2.0
+[RRT* ] length=1958.5  stretch=1.177  end_idx_dist=0.00
+
+==========================================================================================
+[ROUND 17] BASELINE
+Start = (-1246.0795944101428, 2571.1289530003387, 97.46276430285445)
+Goal  = (-3229.723017932353, -768.5982449706439, 174.14954823524175)
+==========================================================================================
+[STEP1] 读取并下采样地形 ...
+[DEBUG] simplify_vertex_clustering(voxel_size=5.0) 后 mesh_s 顶点数 = 594282
+
+[STEP2] ROI 裁剪 scale=1.0 ...
+[INFO] ROI点数=428887
+[DEBUG] Grid 建立完成: 尺寸=(197,242,8)
+s_idx = [131 176   2]
+g_idx = [65 65  5]
+top_idx at goal XY = 1
+grid[g_idx] = 0
+[STEP2.4] binary_dilation begin: inflate_layers=2, grid_shape=(197, 242, 8)
+[STEP2.4] binary_dilation done: 0.00s
+[STEP2.5] 开始 Lazy-Theta 搜索 ...
+[SEARCH] enter lazy_theta_star_constrained: grid=(197, 242, 8), start=(131, 176, 2), goal=(65, 65, 5)
+[DEBUG] 最接近终点节点: (83, 173, 7), 偏差=109.51 体素
+[STEP3] 执行路径平滑 ...
+[TIME] search=1.06s  smooth=0.03s  search+smooth=1.09s
+[MAIN ] ok=False  plan+smooth=1.09s  (search=1.06s, smooth=0.03s)  length=1458.2  stretch=0.375  end_idx_dist=109.51
+[A*-KC TIMEOUT] total elapsed = 180.00s >= 180.0s, stop all scales.
+[A*-KC] ok=False  reason=timeout_total_180s
+[RRT* ] ok=False  reason=goal_not_reached_all_scales  end_idx_dist=inf
+
+==========================================================================================
+[ROUND 18] BASELINE
+Start = (-2932.7636211922268, 24.677129280824374, 909.3655622061885)
+Goal  = (-971.9103170688859, 489.619717465182, 319.931572853669)
+==========================================================================================
+[STEP1] 读取并下采样地形 ...
+[DEBUG] simplify_vertex_clustering(voxel_size=5.0) 后 mesh_s 顶点数 = 594282
+
+[STEP2] ROI 裁剪 scale=1.0 ...
+[INFO] ROI点数=116908
+[DEBUG] Grid 建立完成: 尺寸=(134,84,25)
+s_idx = [34 34 22]
+g_idx = [99 49  2]
+top_idx at goal XY = 1
+grid[g_idx] = 0
+[STEP2.4] binary_dilation begin: inflate_layers=2, grid_shape=(134, 84, 25)
+[STEP2.4] binary_dilation done: 0.00s
+[STEP2.5] 开始 Lazy-Theta 搜索 ...
+[SEARCH] enter lazy_theta_star_constrained: grid=(134, 84, 25), start=(34, 34, 22), goal=(99, 49, 2)
+[DEBUG] 最接近终点节点: (40, 39, 24), 偏差=63.76 体素
+[STEP3] 执行路径平滑 ...
+[TIME] search=0.02s  smooth=0.00s  search+smooth=0.02s
+[MAIN ] ok=False  plan+smooth=0.02s  (search=0.02s, smooth=0.00s)  length=271.7  stretch=0.129  end_idx_dist=63.76
+[A*-KC] ok=True  time_total=76.77s  expanded=11175  scale=1.0
+[A*-KC] length=2134.3  stretch=1.017  z_clear=2.0m  conn=26
+[RRT* ] ok=False  reason=goal_not_reached_all_scales  end_idx_dist=inf
+
+==========================================================================================
+[ROUND 19] BASELINE
+Start = (-2833.100055287475, 3061.213426705236, 120.28415917470079)
+Goal  = (-5463.547258762542, 1574.660376424299, 174.63484765638358)
+==========================================================================================
+[STEP1] 读取并下采样地形 ...
+[DEBUG] simplify_vertex_clustering(voxel_size=5.0) 后 mesh_s 顶点数 = 594282
+
+[STEP2] ROI 裁剪 scale=1.0 ...
+[INFO] ROI点数=266535
+[DEBUG] Grid 建立完成: 尺寸=(190,152,7)
+s_idx = [138 100   2]
+g_idx = [50 50  4]
+top_idx at goal XY = 1
+grid[g_idx] = 0
+[STEP2.4] binary_dilation begin: inflate_layers=2, grid_shape=(190, 152, 7)
+[STEP2.4] binary_dilation done: 0.00s
+[STEP2.5] 开始 Lazy-Theta 搜索 ...
+[SEARCH] enter lazy_theta_star_constrained: grid=(190, 152, 7), start=(138, 100, 2), goal=(50, 50, 4)
+[EXIT] 终止条件触发: 当前 (50, 50, 4), 距离 0.00 < 2.5
+[DEBUG] 最接近终点节点: (50, 50, 4), 偏差=0.00 体素
+[STEP3] 执行路径平滑 ...
+[TIME] search=0.10s  smooth=0.14s  search+smooth=0.24s
+[MAIN ] ok=True  plan+smooth=0.24s  (search=0.10s, smooth=0.14s)  length=3096.6  stretch=1.025  end_idx_dist=0.00
+[A*-KC] ok=True  time_total=99.64s  expanded=22433  scale=1.0
+[A*-KC] length=2981.7  stretch=0.987  z_clear=2.0m  conn=26
+[RRT* ] ok=True  time_total=0.28s  nodes=144  scale=1.0
+[RRT* ] length=3347.7  stretch=1.108  end_idx_dist=0.00
+
+==========================================================================================
+[ROUND 20] BASELINE
+Start = (-3201.9242879504595, 2259.5294960047177, 82.64475855836571)
+Goal  = (-5403.137182629274, -1466.0655151110873, 561.9139611619589)
+==========================================================================================
+[STEP1] 读取并下采样地形 ...
+[DEBUG] simplify_vertex_clustering(voxel_size=5.0) 后 mesh_s 顶点数 = 594282
+
+[STEP2] ROI 裁剪 scale=1.0 ...
+[INFO] ROI点数=463296
+[DEBUG] Grid 建立完成: 尺寸=(219,270,21)
+s_idx = [145 196   2]
+g_idx = [72 72 18]
+top_idx at goal XY = 15
+grid[g_idx] = 0
+[STEP2.4] binary_dilation begin: inflate_layers=2, grid_shape=(219, 270, 21)
+[STEP2.4] binary_dilation done: 0.01s
+[STEP2.5] 开始 Lazy-Theta 搜索 ...
+[SEARCH] enter lazy_theta_star_constrained: grid=(219, 270, 21), start=(145, 196, 2), goal=(72, 72, 18)
+[EXIT] 终止条件触发: 当前 (72, 72, 18), 距离 0.00 < 2.5
+[DEBUG] 最接近终点节点: (72, 72, 18), 偏差=0.00 体素
+[STEP3] 执行路径平滑 ...
+[TIME] search=0.44s  smooth=0.13s  search+smooth=0.56s
+[MAIN ] ok=True  plan+smooth=0.56s  (search=0.44s, smooth=0.13s)  length=4518.8  stretch=1.038  end_idx_dist=0.00
+[A*-KC TIMEOUT] total elapsed = 180.02s >= 180.0s, stop all scales.
+[A*-KC] ok=False  reason=timeout_total_180s
+[RRT* ] ok=True  time_total=0.40s  nodes=206  scale=1.0
+[RRT* ] length=5945.8  stretch=1.366  end_idx_dist=0.00
+
+==========================================================================================
+[ROUND 21] BASELINE
+Start = (-6477.768711102544, 1815.6944538770608, -51.84938644799725)
+Goal  = (-5399.1195916017605, -1562.821680800626, 643.9797825607627)
+==========================================================================================
+[STEP1] 读取并下采样地形 ...
+[DEBUG] simplify_vertex_clustering(voxel_size=5.0) 后 mesh_s 顶点数 = 594282
+
+[STEP2] ROI 裁剪 scale=1.0 ...
+[INFO] ROI点数=232654
+[DEBUG] Grid 建立完成: 尺寸=(156,232,29)
+s_idx = [ 59 172   2]
+g_idx = [95 59 25]
+top_idx at goal XY = 20
+grid[g_idx] = 0
+[STEP2.4] binary_dilation begin: inflate_layers=2, grid_shape=(156, 232, 29)
+[STEP2.4] binary_dilation done: 0.01s
+[STEP2.5] 开始 Lazy-Theta 搜索 ...
+[SEARCH] enter lazy_theta_star_constrained: grid=(156, 232, 29), start=(59, 172, 2), goal=(95, 59, 25)
+[EXIT] 终止条件触发: 当前 (95, 59, 25), 距离 0.00 < 2.5
+[DEBUG] 最接近终点节点: (95, 59, 25), 偏差=0.00 体素
+[STEP3] 执行路径平滑 ...
+[TIME] search=1.43s  smooth=0.05s  search+smooth=1.48s
+[MAIN ] ok=True  plan+smooth=1.48s  (search=1.43s, smooth=0.05s)  length=3630.7  stretch=1.005  end_idx_dist=0.00
+[A*-KC TIMEOUT] total elapsed = 180.03s >= 180.0s, stop all scales.
+[A*-KC] ok=False  reason=timeout_total_180s
+[RRT* ] ok=False  reason=goal_not_reached_all_scales  end_idx_dist=inf
+
+==========================================================================================
+[ROUND 22] BASELINE
+Start = (-5230.727591805615, -358.892252279785, 114.37005246668463)
+Goal  = (-3192.24256908434, 3180.5418304932773, 144.88129510924605)
+==========================================================================================
+[STEP1] 读取并下采样地形 ...
+[DEBUG] simplify_vertex_clustering(voxel_size=5.0) 后 mesh_s 顶点数 = 594282
+
+[STEP2] ROI 裁剪 scale=1.0 ...
+[INFO] ROI点数=459047
+[DEBUG] Grid 建立完成: 尺寸=(206,256,7)
+s_idx = [68 68  2]
+g_idx = [136 186   3]
+top_idx at goal XY = 1
+grid[g_idx] = 0
+[STEP2.4] binary_dilation begin: inflate_layers=2, grid_shape=(206, 256, 7)
+[STEP2.4] binary_dilation done: 0.00s
+[STEP2.5] 开始 Lazy-Theta 搜索 ...
+[SEARCH] enter lazy_theta_star_constrained: grid=(206, 256, 7), start=(68, 68, 2), goal=(136, 186, 3)
+[EXIT] 终止条件触发: 当前 (136, 186, 3), 距离 0.00 < 2.5
+[DEBUG] 最接近终点节点: (136, 186, 3), 偏差=0.00 体素
+[STEP3] 执行路径平滑 ...
+[TIME] search=0.20s  smooth=0.16s  search+smooth=0.36s
+[MAIN ] ok=True  plan+smooth=0.36s  (search=0.20s, smooth=0.16s)  length=4433.0  stretch=1.085  end_idx_dist=0.00
+[A*-KC TIMEOUT] total elapsed = 180.01s >= 180.0s, stop all scales.
+[A*-KC] ok=False  reason=timeout_total_180s
+[RRT* ] ok=True  time_total=1.08s  nodes=174  scale=1.0
+[RRT* ] length=4506.3  stretch=1.103  end_idx_dist=0.00
+
+==========================================================================================
+[ROUND 23] BASELINE
+Start = (-6242.476435429622, -697.2392859643835, 350.8075696534274)
+Goal  = (-5556.435737204406, 3338.898186642582, -60.311885520686204)
+==========================================================================================
+[STEP1] 读取并下采样地形 ...
+[DEBUG] simplify_vertex_clustering(voxel_size=5.0) 后 mesh_s 顶点数 = 594282
+
+[STEP2] ROI 裁剪 scale=1.0 ...
+[INFO] ROI点数=280016
+[DEBUG] Grid 建立完成: 尺寸=(161,273,19)
+s_idx = [68 68 16]
+g_idx = [ 91 203   2]
+top_idx at goal XY = 1
+grid[g_idx] = 0
+[STEP2.4] binary_dilation begin: inflate_layers=2, grid_shape=(161, 273, 19)
+[STEP2.4] binary_dilation done: 0.02s
+[STEP2.5] 开始 Lazy-Theta 搜索 ...
+[SEARCH] enter lazy_theta_star_constrained: grid=(161, 273, 19), start=(68, 68, 16), goal=(91, 203, 2)
+[EXIT] 终止条件触发: 当前 (91, 203, 2), 距离 0.00 < 2.5
+[DEBUG] 最接近终点节点: (91, 203, 2), 偏差=0.00 体素
+[STEP3] 执行路径平滑 ...
+[TIME] search=1.99s  smooth=0.51s  search+smooth=2.50s
+[MAIN ] ok=True  plan+smooth=2.50s  (search=1.99s, smooth=0.51s)  length=4316.6  stretch=1.049  end_idx_dist=0.00
+[A*-KC TIMEOUT] total elapsed = 180.02s >= 180.0s, stop all scales.
+[A*-KC] ok=False  reason=timeout_total_180s
+[RRT* ] ok=True  time_total=0.43s  nodes=225  scale=1.0
+[RRT* ] length=4729.6  stretch=1.149  end_idx_dist=0.00
+
+==========================================================================================
+[ROUND 24] BASELINE
+Start = (-2020.8505051295597, 1965.3716723777634, 688.8712775283565)
+Goal  = (-6349.83487332102, -713.3339374656857, 385.1813719042651)
+==========================================================================================
+[STEP1] 读取并下采样地形 ...
+[DEBUG] simplify_vertex_clustering(voxel_size=5.0) 后 mesh_s 顶点数 = 594282
+
+[STEP2] ROI 裁剪 scale=1.0 ...
+[INFO] ROI点数=565427
+[DEBUG] Grid 建立完成: 尺寸=(315,260,16)
+s_idx = [229 174  12]
+g_idx = [85 85  2]
+top_idx at goal XY = 1
+grid[g_idx] = 0
+[STEP2.4] binary_dilation begin: inflate_layers=2, grid_shape=(315, 260, 16)
+[STEP2.4] binary_dilation done: 0.01s
+[STEP2.5] 开始 Lazy-Theta 搜索 ...
+[SEARCH] enter lazy_theta_star_constrained: grid=(315, 260, 16), start=(229, 174, 12), goal=(85, 85, 2)
+[DEBUG] 最接近终点节点: (228, 173, 12), 偏差=168.21 体素
+[INFO] 本轮 ROI 未找到有效路径（search耗时 0.00s）
+
+[STEP2] ROI 裁剪 scale=1.5 ...
+[INFO] ROI点数=594282
+[DEBUG] Grid 建立完成: 尺寸=(400,345,16)
+s_idx = [272 217  12]
+g_idx = [127 127   2]
+top_idx at goal XY = 1
+grid[g_idx] = 0
+[STEP2.4] binary_dilation begin: inflate_layers=2, grid_shape=(400, 345, 16)
+[STEP2.4] binary_dilation done: 0.02s
+[STEP2.5] 开始 Lazy-Theta 搜索 ...
+[SEARCH] enter lazy_theta_star_constrained: grid=(400, 345, 16), start=(272, 217, 12), goal=(127, 127, 2)
+[DEBUG] 最接近终点节点: (271, 216, 12), 偏差=169.58 体素
+[INFO] 本轮 ROI 未找到有效路径（search耗时 0.00s）
+
+[STEP2] ROI 裁剪 scale=2.0 ...
+[INFO] ROI点数=594282
+[DEBUG] Grid 建立完成: 尺寸=(412,357,16)
+s_idx = [278 223  12]
+g_idx = [133 133   2]
+top_idx at goal XY = 1
+grid[g_idx] = 0
+[STEP2.4] binary_dilation begin: inflate_layers=2, grid_shape=(412, 357, 16)
+[STEP2.4] binary_dilation done: 0.02s
+[STEP2.5] 开始 Lazy-Theta 搜索 ...
+[SEARCH] enter lazy_theta_star_constrained: grid=(412, 357, 16), start=(278, 223, 12), goal=(133, 133, 2)
+[DEBUG] 最接近终点节点: (277, 222, 12), 偏差=169.58 体素
+[INFO] 本轮 ROI 未找到有效路径（search耗时 0.00s）
+[WARN] 所有 ROI 均失败，使用全图（此版本仍返回空路径）
+[MAIN ] ok=False  plan+smooth=0.00s  (search=0.00s, smooth=0.00s)  length=0.0  stretch=inf  end_idx_dist=inf
+[A*-KC TIMEOUT] total elapsed = 180.02s >= 180.0s, stop all scales.
+[A*-KC] ok=False  reason=timeout_total_180s
+[RRT* ] ok=True  time_total=2.88s  nodes=524  scale=2.0
+[RRT* ] length=9125.6  stretch=1.789  end_idx_dist=0.00
+
+==========================================================================================
+[ROUND 25] BASELINE
+Start = (-6006.718815942662, -1972.102254040705, 116.70025671667817)
+Goal  = (-2946.7928326656024, -1835.2512121890338, 32.35158083229153)
+==========================================================================================
+[STEP1] 读取并下采样地形 ...
+[DEBUG] simplify_vertex_clustering(voxel_size=5.0) 后 mesh_s 顶点数 = 594282
+
+[STEP2] ROI 裁剪 scale=1.0 ...
+[INFO] ROI点数=151029
+[DEBUG] Grid 建立完成: 尺寸=(206,108,8)
+s_idx = [51 51  5]
+g_idx = [153  56   2]
+top_idx at goal XY = 1
+grid[g_idx] = 0
+[STEP2.4] binary_dilation begin: inflate_layers=2, grid_shape=(206, 108, 8)
+[STEP2.4] binary_dilation done: 0.00s
+[STEP2.5] 开始 Lazy-Theta 搜索 ...
+[SEARCH] enter lazy_theta_star_constrained: grid=(206, 108, 8), start=(51, 51, 5), goal=(153, 56, 2)
+[SEARCH] t=5.0s  expanded=1289  open=686  best_f=160.81  current=(146, 24, 5)  best_dist=27.46
+[SEARCH] t=10.0s  expanded=2177  open=803  best_f=165.00  current=(99, 21, 5)  best_dist=27.46
+[SEARCH] t=15.0s  expanded=3052  open=1097  best_f=167.88  current=(138, 17, 4)  best_dist=16.58
+[SEARCH] t=20.0s  expanded=3773  open=1070  best_f=169.85  current=(93, 18, 7)  best_dist=16.58
+[SEARCH] t=25.0s  expanded=4401  open=990  best_f=171.61  current=(119, 12, 4)  best_dist=16.58
+[SEARCH] t=30.0s  expanded=5003  open=815  best_f=173.31  current=(140, 14, 7)  best_dist=16.58
+[SEARCH] t=35.0s  expanded=5549  open=713  best_f=174.90  current=(121, 10, 3)  best_dist=16.58
+[SEARCH] t=40.0s  expanded=6080  open=656  best_f=176.52  current=(90, 14, 6)  best_dist=16.58
+[SEARCH] t=45.0s  expanded=6593  open=620  best_f=178.11  current=(151, 16, 3)  best_dist=16.58
+[SEARCH] t=50.0s  expanded=7099  open=613  best_f=179.71  current=(82, 15, 7)  best_dist=16.58
+[SEARCH] t=55.1s  expanded=7605  open=589  best_f=181.29  current=(153, 15, 4)  best_dist=16.58
+[SEARCH] t=60.1s  expanded=8095  open=591  best_f=182.86  current=(142, 9, 4)  best_dist=16.58
+[SEARCH] t=65.1s  expanded=8576  open=566  best_f=184.38  current=(167, 26, 5)  best_dist=16.58
+[SEARCH] t=70.1s  expanded=9049  open=526  best_f=186.00  current=(97, 6, 7)  best_dist=16.58
+[SEARCH] t=75.1s  expanded=9517  open=493  best_f=187.63  current=(109, 3, 7)  best_dist=16.58
+[SEARCH] t=80.1s  expanded=9947  open=471  best_f=189.18  current=(150, 9, 4)  best_dist=16.58
+[SEARCH] t=85.1s  expanded=10428  open=441  best_f=191.01  current=(150, 8, 4)  best_dist=16.58
+[SEARCH] t=90.1s  expanded=10931  open=393  best_f=193.06  current=(163, 15, 7)  best_dist=16.58
+[SEARCH] t=95.1s  expanded=11475  open=278  best_f=196.02  current=(162, 13, 4)  best_dist=16.58
+[SEARCH] t=100.1s  expanded=12060  open=232  best_f=200.85  current=(169, 17, 4)  best_dist=16.58
+[DEBUG] 最接近终点节点: (162, 43, 7), 偏差=16.58 体素
+[STEP3] 执行路径平滑 ...
+[TIME] search=104.04s  smooth=0.14s  search+smooth=104.17s
+[MAIN ] ok=False  plan+smooth=104.17s  (search=104.04s, smooth=0.14s)  length=4025.8  stretch=1.314  end_idx_dist=16.58
+[A*-KC TIMEOUT] total elapsed = 180.01s >= 180.0s, stop all scales.
+[A*-KC] ok=False  reason=timeout_total_180s
+[RRT* ] ok=False  reason=goal_not_reached_all_scales  end_idx_dist=inf
+
+==========================================================================================
+[ROUND 26] BASELINE
+Start = (-6275.175918129763, 334.09786564999195, 23.159351263205224)
+Goal  = (-5333.6793975527125, 3377.6165951036483, -45.381521790257636)
+==========================================================================================
+[STEP1] 读取并下采样地形 ...
+[DEBUG] simplify_vertex_clustering(voxel_size=5.0) 后 mesh_s 顶点数 = 594282
+
+[STEP2] ROI 裁剪 scale=1.0 ...
+[INFO] ROI点数=202094
+[DEBUG] Grid 建立完成: 尺寸=(139,209,8)
+s_idx = [53 53  4]
+g_idx = [ 84 155   2]
+top_idx at goal XY = 1
+grid[g_idx] = 0
+[STEP2.4] binary_dilation begin: inflate_layers=2, grid_shape=(139, 209, 8)
+[STEP2.4] binary_dilation done: 0.00s
+[STEP2.5] 开始 Lazy-Theta 搜索 ...
+[SEARCH] enter lazy_theta_star_constrained: grid=(139, 209, 8), start=(53, 53, 4), goal=(84, 155, 2)
+[EXIT] 终止条件触发: 当前 (84, 155, 2), 距离 0.00 < 2.5
+[DEBUG] 最接近终点节点: (84, 155, 2), 偏差=0.00 体素
+[STEP3] 执行路径平滑 ...
+[TIME] search=1.03s  smooth=0.18s  search+smooth=1.20s
+[MAIN ] ok=True  plan+smooth=1.20s  (search=1.03s, smooth=0.18s)  length=3634.9  stretch=1.141  end_idx_dist=0.00
+[A*-KC TIMEOUT] total elapsed = 180.02s >= 180.0s, stop all scales.
+[A*-KC] ok=False  reason=timeout_total_180s
+[RRT* ] ok=True  time_total=1.48s  nodes=357  scale=1.5
+[RRT* ] length=6716.7  stretch=2.108  end_idx_dist=1.00
+
+==========================================================================================
+[ROUND 27] BASELINE
+Start = (-3948.5397357544525, 646.7489996755226, 806.7648465015668)
+Goal  = (-3337.0294038156608, -1897.2047280392644, 216.9249566888771)
+==========================================================================================
+[STEP1] 读取并下采样地形 ...
+[DEBUG] simplify_vertex_clustering(voxel_size=5.0) 后 mesh_s 顶点数 = 594282
+
+[STEP2] ROI 裁剪 scale=1.0 ...
+[INFO] ROI点数=187007
+[DEBUG] Grid 建立完成: 尺寸=(109,174,25)
+s_idx = [ 44 128  22]
+g_idx = [64 44  2]
+top_idx at goal XY = 1
+grid[g_idx] = 0
+[STEP2.4] binary_dilation begin: inflate_layers=2, grid_shape=(109, 174, 25)
+[STEP2.4] binary_dilation done: 0.00s
+[STEP2.5] 开始 Lazy-Theta 搜索 ...
+[SEARCH] enter lazy_theta_star_constrained: grid=(109, 174, 25), start=(44, 128, 22), goal=(64, 44, 2)
+[EXIT] 终止条件触发: 当前 (64, 44, 2), 距离 0.00 < 2.5
+[DEBUG] 最接近终点节点: (64, 44, 2), 偏差=0.00 体素
+[STEP3] 执行路径平滑 ...
+[TIME] search=0.30s  smooth=0.08s  search+smooth=0.38s
+[MAIN ] ok=True  plan+smooth=0.38s  (search=0.30s, smooth=0.08s)  length=2671.1  stretch=0.996  end_idx_dist=0.00
+[A*-KC] ok=True  time_total=22.63s  expanded=2975  scale=1.0
+[A*-KC] length=2605.6  stretch=0.971  z_clear=2.0m  conn=26
+[RRT* ] ok=True  time_total=0.39s  nodes=135  scale=1.5
+[RRT* ] length=3108.5  stretch=1.159  end_idx_dist=1.00
+
+==========================================================================================
+[ROUND 28] BASELINE
+Start = (-3797.0732574389576, 2312.987344255994, 159.91159527489583)
+Goal  = (-1805.4822312397137, 1014.9482729102833, 803.5254900169249)
+==========================================================================================
+[STEP1] 读取并下采样地形 ...
+[DEBUG] simplify_vertex_clustering(voxel_size=5.0) 后 mesh_s 顶点数 = 594282
+
+[STEP2] ROI 裁剪 scale=1.0 ...
+[INFO] ROI点数=185156
+[DEBUG] Grid 建立完成: 尺寸=(147,124,27)
+s_idx = [40 83  2]
+g_idx = [106  40  23]
+top_idx at goal XY = 18
+grid[g_idx] = 0
+[STEP2.4] binary_dilation begin: inflate_layers=2, grid_shape=(147, 124, 27)
+[STEP2.4] binary_dilation done: 0.01s
+[STEP2.5] 开始 Lazy-Theta 搜索 ...
+[SEARCH] enter lazy_theta_star_constrained: grid=(147, 124, 27), start=(40, 83, 2), goal=(106, 40, 23)
+[EXIT] 终止条件触发: 当前 (106, 40, 23), 距离 0.00 < 2.5
+[DEBUG] 最接近终点节点: (106, 40, 23), 偏差=0.00 体素
+[STEP3] 执行路径平滑 ...
+[TIME] search=2.97s  smooth=0.07s  search+smooth=3.03s
+[MAIN ] ok=True  plan+smooth=3.03s  (search=2.97s, smooth=0.07s)  length=2955.1  stretch=1.200  end_idx_dist=0.00
+[A*-KC TIMEOUT] total elapsed = 180.02s >= 180.0s, stop all scales.
+[A*-KC] ok=False  reason=timeout_total_180s
+[RRT* ] ok=True  time_total=1.55s  nodes=476  scale=1.0
+[RRT* ] length=3226.4  stretch=1.310  end_idx_dist=0.00
+
+==========================================================================================
+[ROUND 29] BASELINE
+Start = (-4518.177997023669, 880.0750679891744, 953.5507190100205)
+Goal  = (-1313.570266813511, 456.24770794340884, 200.60782495653024)
+==========================================================================================
+[STEP1] 读取并下采样地形 ...
+[DEBUG] simplify_vertex_clustering(voxel_size=5.0) 后 mesh_s 顶点数 = 594282
+
+[STEP2] ROI 裁剪 scale=1.0 ...
+[INFO] ROI点数=265526
+[DEBUG] Grid 建立完成: 尺寸=(216,123,31)
+s_idx = [54 68 27]
+g_idx = [161  54   2]
+top_idx at goal XY = 1
+grid[g_idx] = 0
+[STEP2.4] binary_dilation begin: inflate_layers=2, grid_shape=(216, 123, 31)
+[STEP2.4] binary_dilation done: 0.01s
+[STEP2.5] 开始 Lazy-Theta 搜索 ...
+[SEARCH] enter lazy_theta_star_constrained: grid=(216, 123, 31), start=(54, 68, 27), goal=(161, 54, 2)
+[EXIT] 终止条件触发: 当前 (161, 54, 2), 距离 0.00 < 2.5
+[DEBUG] 最接近终点节点: (161, 54, 2), 偏差=0.00 体素
+[STEP3] 执行路径平滑 ...
+[TIME] search=0.39s  smooth=0.11s  search+smooth=0.49s
+[MAIN ] ok=True  plan+smooth=0.49s  (search=0.39s, smooth=0.11s)  length=3358.3  stretch=1.012  end_idx_dist=0.00
+[A*-KC TIMEOUT] total elapsed = 180.03s >= 180.0s, stop all scales.
+[A*-KC] ok=False  reason=timeout_total_180s
+[RRT* ] ok=True  time_total=0.29s  nodes=179  scale=1.0
+[RRT* ] length=3651.1  stretch=1.100  end_idx_dist=0.00
+
+##########################################################################################
+# SUMMARY - MAIN (coarse_lazytheta_path)
+##########################################################################################
+Total        : 30
+Success      : 26
+Success rate : 86.7%
+
+# --- MAIN (success only) ---
+[SUMMARY] Plan+Smooth [s]: mean=1.862  max=21.624  std=4.283  P95=7.183
+[SUMMARY] Search [s]: mean=1.727  max=21.397  std=4.253  P95=6.975
+[SUMMARY] Smooth [s]: mean=0.135  max=0.511  std=0.096  P95=0.249
+[SUMMARY] Path length [m]: mean=3548.838  max=6569.592  std=1358.647  P95=6045.034
+[SUMMARY] Stretch [-]:: mean=1.054  max=1.200  std=0.059  P95=1.163
+[SUMMARY] End idx dist [-]:: mean=0.000  max=0.000  std=0.000  P95=0.000
+
+##########################################################################################
+# SUMMARY - A*-KC baseline
+##########################################################################################
+Total        : 30
+Success      : 8
+Success rate : 26.7%
+[A*-KC] Fail reasons:
+  - timeout_total_180s: 22
+
+# --- A*-KC (success only) ---
+[SUMMARY] A*-KC time_total [s]: mean=53.944  max=144.247  std=46.966  P95=128.635
+[SUMMARY] A*-KC expanded [-]:: mean=9035.625  max=22433.000  std=7770.677  P95=21483.100
+[SUMMARY] A*-KC path length [m]: mean=2083.236  max=2981.676  std=742.175  P95=2850.044
+[SUMMARY] A*-KC stretch [-]:: mean=0.993  max=1.048  std=0.027  P95=1.037
+
+[A*-KC] ROI scale usage (success only):
+  scale=1.0: 8
+
+##########################################################################################
+# SUMMARY - RRT* baseline
+##########################################################################################
+Total        : 30
+Success      : 19
+Success rate : 63.3%
+[RRT*] Fail reasons:
+  - goal_not_reached_all_scales: 11
+
+# --- RRT* (success only) ---
+[SUMMARY] RRT* time_total [s]: mean=0.923  max=3.681  std=0.976  P95=2.963
+[SUMMARY] RRT* nodes [-]:: mean=231.789  max=524.000  std=138.215  P95=480.800
+[SUMMARY] RRT* path length [m]: mean=4278.596  max=9602.015  std=2311.754  P95=9173.199
+[SUMMARY] RRT* stretch [-]:: mean=1.315  max=2.108  std=0.308  P95=1.979
+[SUMMARY] RRT* end idx dist [-]:: mean=0.158  max=1.000  std=0.365  P95=1.000
+
+[RRT*] ROI scale usage (success only):
+  scale=1.0: 14
+  scale=1.5: 3
+  scale=2.0: 2
+
+==========================================================================================
+[TABLE] copy to paper
+==========================================================================================
+Method, SuccessRate(%), TimeMean(s), PathLengthMean(m), StretchMean, SearchComplexityMean
+Proposed, 86.7, 1.862, 3548.838, 1.054, 1.727
+A*-KC, 26.7, 53.944, 2083.236, 0.993, 9035.625
+RRT*, 63.3, 0.923, 4278.596, 1.315, 231.789
+
+[DONE] all finished.
