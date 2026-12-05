@@ -1,0 +1,16 @@
+In file included from /home/fangyehao/PaddleYOLO2/deploy/cpp/build/ext/yaml-cpp/src/ext-yaml-cpp/include/yaml-cpp/node/convert.h:18,
+                 from /home/fangyehao/PaddleYOLO2/deploy/cpp/build/ext/yaml-cpp/src/ext-yaml-cpp/src/convert.cpp:3:
+/home/fangyehao/PaddleYOLO2/deploy/cpp/build/ext/yaml-cpp/src/ext-yaml-cpp/include/yaml-cpp/node/impl.h: In member function ‘YAML::Node& YAML::Node::operator=(const T&)’:
+/home/fangyehao/PaddleYOLO2/deploy/cpp/build/ext/yaml-cpp/src/ext-yaml-cpp/include/yaml-cpp/node/impl.h:212:11: warning: ‘operator=’ should return a reference to ‘*this’ [-Weffc++]
+   return *this;
+           ^~~~
+In file included from /home/fangyehao/PaddleYOLO2/deploy/cpp/build/ext/yaml-cpp/src/ext-yaml-cpp/src/parse.cpp:7:
+/home/fangyehao/PaddleYOLO2/deploy/cpp/build/ext/yaml-cpp/src/ext-yaml-cpp/include/yaml-cpp/node/impl.h: In member function ‘YAML::Node& YAML::Node::operator=(const T&)’:
+/home/fangyehao/PaddleYOLO2/deploy/cpp/build/ext/yaml-cpp/src/ext-yaml-cpp/include/yaml-cpp/node/impl.h:212:11: warning: ‘operator=’ should return a reference to ‘*this’ [-Weffc++]
+   return *this;
+           ^~~~
+In file included from /home/fangyehao/PaddleYOLO2/deploy/cpp/build/ext/yaml-cpp/src/ext-yaml-cpp/src/nodebuilder.cpp:6:
+/home/fangyehao/PaddleYOLO2/deploy/cpp/build/ext/yaml-cpp/src/ext-yaml-cpp/include/yaml-cpp/node/impl.h: In member function ‘YAML::Node& YAML::Node::operator=(const T&)’:
+/home/fangyehao/PaddleYOLO2/deploy/cpp/build/ext/yaml-cpp/src/ext-yaml-cpp/include/yaml-cpp/node/impl.h:212:11: warning: ‘operator=’ should return a reference to ‘*this’ [-Weffc++]
+   return *this;
+           ^~~~

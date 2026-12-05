@@ -1,0 +1,102 @@
+wait for imu data.
+gyr x  numData 1464142
+gyr x  start_t 702.404
+gyr x  end_t 7903.59
+gyr x dt 
+-------------7201.19 s
+-------------120.02 min
+-------------2.00033 h
+gyr x  freq 203.319
+gyr x  period 0.00491837
+gyr y  numData 1464142
+gyr y  start_t 702.404
+gyr y  end_t 7903.59
+gyr y dt 
+-------------7201.19 s
+-------------120.02 min
+-------------2.00033 h
+gyr y  freq 203.319
+gyr y  period 0.00491837
+gyr z  numData 1464142
+gyr z  start_t 702.404
+gyr z  end_t 7903.59
+gyr z dt 
+-------------7201.19 s
+-------------120.02 min
+-------------2.00033 h
+gyr z  freq 203.319
+gyr z  period 0.00491837
+Gyro X 
+C   0.807204    42.3158   -1.08008   0.435261 0.00336619
+ Bias Instability 5.34338e-08 rad/s
+ Bias Instability 3.37691e-05 rad/s, at 71.0409 s
+ White Noise 10.6236 rad/s
+ White Noise 0.00295658 rad/s
+  bias 0.225732 degree/s
+-------------------
+Gyro y 
+C    0.648273     29.6951    -1.30619    0.199053 -0.00229158
+ Bias Instability 1.18158e-05 rad/s
+ Bias Instability 1.58225e-05 rad/s, at 205.922 s
+ White Noise 7.29741 rad/s
+ White Noise 0.00203307 rad/s
+  bias -0.0194282 degree/s
+-------------------
+Gyro z 
+C     1.5551    18.9756    4.73421  -0.252048 0.00565041
+ Bias Instability 2.49845e-05 rad/s
+ Bias Instability 1.7842e-05 rad/s, at 522.533 s
+ White Noise 6.23911 rad/s
+ White Noise 0.00175695 rad/s
+  bias -0.0528341 degree/s
+-------------------
+==============================================
+==============================================
+acc x  numData 1464142
+acc x  start_t 702.404
+acc x  end_t 7903.59
+acc x dt 
+-------------7201.19 s
+-------------120.02 min
+-------------2.00033 h
+acc x  freq 203.319
+acc x  period 0.00491837
+acc y  numData 1464142
+acc y  start_t 702.404
+acc y  end_t 7903.59
+acc y dt 
+-------------7201.19 s
+-------------120.02 min
+-------------2.00033 h
+acc y  freq 203.319
+acc y  period 0.00491837
+acc z  numData 1464142
+acc z  start_t 702.404
+acc z  end_t 7903.59
+acc z dt 
+-------------7201.19 s
+-------------120.02 min
+-------------2.00033 h
+acc z  freq 203.319
+acc z  period 0.00491837
+acc X 
+C  3.79252e-05  5.50831e-05  8.61242e-05 -6.15423e-06  1.23806e-07
+ Bias Instability 2.97979e-05 m/s^2
+ White Noise 0.00240711 m/s^2
+-------------------
+acc y 
+C  7.86701e-05  -6.6194e-05  0.000161082 -1.00019e-05  2.29398e-07
+ Bias Instability 3.98796e-05 m/s^2
+ White Noise 0.00263642 m/s^2
+-------------------
+acc z 
+C  1.96136e-05  0.000169133  3.79152e-05 -3.08661e-06  6.07133e-08
+ Bias Instability 1.96596e-05 m/s^2
+ White Noise 0.00274893 m/s^2
+-------------------
+[imu_an-1] process has finished cleanly
+log file: /home/dx/.ros/log/2e2d6f4e-cc24-11ef-ae6f-e0cec3ac96f7/imu_an-1*.log
+all processes on machine have died, roslaunch will exit
+shutting down processing monitor...
+... shutting down processing monitor complete
+
